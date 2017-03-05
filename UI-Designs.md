@@ -1,15 +1,15 @@
 # Version 1:
 ## /
-![Root UI](http://imgur.com/2nJz4ns)
+![Root UI](http://i.imgur.com/2nJz4ns.jpg)
 
 ## /registration
-![Registration UI](http://imgur.com/15kxGEB)
+![Registration UI](http://i.imgur.com/15kxGEB.jpg)
 
 ## /home
-![Home UI](http://imgur.com/SSnzblQ)
+![Home UI](http://i.imgur.com/SSnzblQ.jpg)
 
 ## /profile
-![Profile UI](http://imgur.com/AX5y0W5)
+![Profile UI](http://i.imgur.com/AX5y0W5.jpg)
 
 ## /friends
-![Friends UI](http://imgur.com/oGfojbC)
+![Friends UI](http://i.imgur.com/oGfojbC.jpg)
