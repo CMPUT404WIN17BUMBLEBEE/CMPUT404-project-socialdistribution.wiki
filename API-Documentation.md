@@ -13,3 +13,6 @@ BasePath:/api
 Apache
 
 https://www.apache.org/licenses/LICENSE-2.0
+
+##GET /posts
+Display all the public posts on the server
