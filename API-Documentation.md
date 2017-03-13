@@ -1,4 +1,4 @@
-# theBuzz API
+# theBuzz API Documentation
 
 Provide RESTful service to project social distribution.
 
