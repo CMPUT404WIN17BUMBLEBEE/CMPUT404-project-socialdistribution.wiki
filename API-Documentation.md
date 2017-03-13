@@ -1,5 +1,3 @@
-# theBuzz API Documentation
-
 Provide RESTful service to project social distribution.
 
 More information: https://github.com/CMPUT404WIN17BUMBLEBEE
