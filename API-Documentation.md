@@ -6,12 +6,11 @@ Contact Info: shuming2@ualberta.ca
 
 Version: 1.0.0
 
-**BasePath:***/api*
-
 Apache
 
 https://www.apache.org/licenses/LICENSE-2.0
 
+#BasePath:*/api*
 ## */posts*
 ###GET
 Display all the public posts on the server
