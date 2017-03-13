@@ -6,7 +6,7 @@ Contact Info: shuming2@ualberta.ca
 
 Version: 1.0.0
 
-BasePath:/api
+**BasePath:*/api***
 
 Apache
 
