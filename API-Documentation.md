@@ -16,7 +16,9 @@ https://www.apache.org/licenses/LICENSE-2.0
 Display all the public posts on the server
 
 ## */author/posts*
+
 ###GET
+
 Display posts that are visible to the currently authenticated user
 
 ## */posts/{post_id}*
