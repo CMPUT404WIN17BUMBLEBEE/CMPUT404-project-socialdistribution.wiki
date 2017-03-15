@@ -12,19 +12,17 @@ https://www.apache.org/licenses/LICENSE-2.0
 
 #BasePath:*/api*
 ## */posts*
-###GET
+### GET
 Display all the public posts on the server
 
 ## */author/posts*
-
-###GET
-
+### GET
 Display posts that are visible to the currently authenticated user
 
 ## */posts/{post_id}*
-###GET
+### GET
 Access to a single post with id = {post_id}
-###POST
+### POST
 Needed for FOAF calls
 ```
 {
@@ -45,9 +43,9 @@ Needed for FOAF calls
 ```
 
 ## */posts/{post_id}/comments*
-###GET
+### GET
 Access to the comments in a post
-###POST
+### POST
 Add comment to the current post
 ```
 {
@@ -69,9 +67,9 @@ Add comment to the current post
 ```
 
 ## */author/{author_id}/friends/*
-###GET
+### GET
 Friends of the author with id={author_id}
-###POST
+### POST
 Ask if anyone in the list is a friend of {author_id}
 ```
 {
@@ -85,7 +83,7 @@ Ask if anyone in the list is a friend of {author_id}
 ```
 
 ## */author/{author_id}/friends/{author_id2}*
-###POST
+### POST
 Ask if {author_id} and {author_id2} are friends
 ```
 {
@@ -106,7 +104,7 @@ Ask if {author_id} and {author_id2} are friends
 ```
 
 ## */friendrequest*
-###POST
+### POST
 Make a friend request
 ```
 {
