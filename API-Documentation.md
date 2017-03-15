@@ -10,7 +10,7 @@ Apache
 
 https://www.apache.org/licenses/LICENSE-2.0
 
-#BasePath:*/api*
+# BasePath:*/api*
 ## */posts*
 ### GET
 Display all the public posts on the server
