@@ -12,7 +12,7 @@ License: [Apache](https://www.apache.org/licenses/LICENSE-2.0
 
 * **URL**  
 `/`
-* **Method:**
+* **Method**
   
   `GET` 
   
@@ -32,7 +32,7 @@ None
     `{  
     "author": [url]]    
 }`  
-  Example  
+  **Example:**  
   `{  
     "author": "http://127.0.0.1:8000/api/author/"  
     }`
