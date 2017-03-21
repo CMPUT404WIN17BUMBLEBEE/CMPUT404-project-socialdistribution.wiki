@@ -1,16 +1,46 @@
-Provide RESTful service to project social distribution.
+# Description
+Provide RESTful service to project social distribution.  
+Contact Info: [shuming2@ualberta.ca](mailto:shuming2@ualberta.ca)  
+Version: 1.0.0  
+License: [Apache](https://www.apache.org/licenses/LICENSE-2.0
+)
 
-More information: https://github.com/CMPUT404WIN17BUMBLEBEE
-
-Contact Info: shuming2@ualberta.ca
-
-Version: 1.0.0
-
-Apache
-
-https://www.apache.org/licenses/LICENSE-2.0
 
 # BasePath:*/api*
+## */*
+**API Root**
+----
+
+* **URL**
+
+  <_The URL Structure (path only, no root url)_>
+
+* **Method:**
+  
+  `GET` 
+  
+*  **URL Params:**
+None 
+
+   **Required:**
+    None 
+
+* **Data Params**
+    None
+
+* **Success Response:**
+  
+  * **Code:** 200 <br />
+    **Content:**  
+    `{  
+    "author": [url]]    
+}`  
+  Example  
+  `{  
+    "author": "http://127.0.0.1:8000/api/author/"  
+    }`
+ 
+
 ## */posts*
 ### GET
 Display all the public posts on the server
