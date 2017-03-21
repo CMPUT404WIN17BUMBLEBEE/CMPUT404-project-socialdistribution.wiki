@@ -7,14 +7,11 @@ License: [Apache](https://www.apache.org/licenses/LICENSE-2.0
 
 
 # BasePath:*/api*
-## */*
 **API Root**
 ----
 
-* **URL**
-
-  <_The URL Structure (path only, no root url)_>
-
+* **URL**  
+`/`
 * **Method:**
   
   `GET` 
