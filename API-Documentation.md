@@ -9,7 +9,7 @@ License: [Apache](https://www.apache.org/licenses/LICENSE-2.0
 # BasePath:  */api*
 # Navigation  
 [API Root](https://github.com/CMPUT404WIN17BUMBLEBEE/CMPUT404-project-socialdistribution/wiki/API-Documentation#api-root)  
-[Display public posts](https://github.com/CMPUT404WIN17BUMBLEBEE/CMPUT404-project-socialdistribution/wiki/API-Documentation#display-public-posts)
+[Display public posts](https://github.com/CMPUT404WIN17BUMBLEBEE/CMPUT404-project-socialdistribution/wiki/API-Documentation#display-public-posts)  
 [Display visible posts to user](https://github.com/CMPUT404WIN17BUMBLEBEE/CMPUT404-project-socialdistribution/wiki/API-Documentation#display-visible-posts-to-user)  
 [Display a specific post](https://github.com/CMPUT404WIN17BUMBLEBEE/CMPUT404-project-socialdistribution/wiki/API-Documentation#display-a-specific-post)  
 [Comment of a post](https://github.com/CMPUT404WIN17BUMBLEBEE/CMPUT404-project-socialdistribution/wiki/API-Documentation#comment-of-a-post)
