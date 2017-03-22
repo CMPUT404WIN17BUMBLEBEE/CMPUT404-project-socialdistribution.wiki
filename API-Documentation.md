@@ -6,7 +6,8 @@ License: [Apache](https://www.apache.org/licenses/LICENSE-2.0
 )
 
 
-# BasePath:*/api*
+# BasePath:  */api*
+
 **API Root**
 ----
 
@@ -16,69 +17,198 @@ License: [Apache](https://www.apache.org/licenses/LICENSE-2.0
   
   `GET` 
   
-*  **URL Params:**
-None 
+*  **URL Params**  
+`format="json" or "api"` 
 
-   **Required:**
-    None 
-
-* **Data Params**
+* **Data Params**  
     None
 
 * **Success Response:**
   
   * **Code:** 200 <br />
     **Content:**  
-    `{  
-    "author": [url]]    
-}`  
+    ```
+    {  
+        "author": [url]    
+    }
+    ```  
   **Example:**  
-  `{  
-    "author": "http://127.0.0.1:8000/api/author/"  
-    }`
- 
+    ```
+    {  
+        "author": "http://127.0.0.1:8000/api/author/"  
+    }
+    ```  
+**Display public posts**
+----
 
-## */posts*
-### GET
-Display all the public posts on the server
+* **URL**  
+`/posts`
+* **Method**
+  
+  `GET` |  `POST`
+  
+*  **URL Params**  
+`format="json" or "api"`
 
-## */author/posts*
-### GET
-Display posts that are visible to the currently authenticated user
+* **Data Params**  
+    ```
+    {
+        "title": [string],
+        "source": [url],
+        "origin": [url],
+        "description": [string],
+        "contentType": [string],
+        "content": [string],
+        "author": {
+            "url": [url],
+            "host": [url],
+            "displayName": [string],
+            "github": [url]
+        },
+        "categories": [list],
+        "published": [datetime],
+        "visibility": [string],
+        "visibileTo": [list],
+        "unlisted": [boolean]
+    }
+    ```
+    ***Example***
+    ```
+    {
+        "title": "HI",
+        "source": "http:\\thebuzz.com",
+        "origin": "http:\\thebuzz.com",
+        "description": "description",
+        "contentType": "text/markdown",
+        "content": "content",
+        "author": {
+            "url": "http:\\thebuzz.com\shuming",
+            "host": "http:\\thebuzz.com\shuming",
+            "displayName": "shuming",
+            "github": "http:\\github.com\shuming2"
+        },
+        "categories": "",
+        "published": null,
+        "visibility": null,
+        "visibileTo": "",
+        "unlisted": false
+    }
+    ```
 
-## */posts/{post_id}*
-### GET
-Access to a single post with id = {post_id}
-### POST
-Needed for FOAF calls
-```
-{
-    "query":"getPost",
-    "postid":"82cfd30f-0f3d-4628-9538-833f915172a2",
-    "url":"http://127.0.0.1:8000/posts/82cfd30f-0f3d-4628-9538-833f915172a2",
-    "author": {
-        "id": "baecbb94-3dd7-4ad2-8297-81dbf6c89574",
-        "url": "http://example.com/author/baecbb94-3dd7-4ad2-8297-81dbf6c89574",
-        "host": "http://example.com",
-        "displayName": "Hello World",
-        "github": ""
-    },
-    "friends": [
-        "http://127.0.0.1:8000/author/cc822799-216b-4a84-838f-20d5942a534a"
-    ]
-}
-```
+* **Success Response:**
+  
+  * **Code:** 200 <br />
+    **Content:**  
+    ```
+    {  
+        "query": [string],  
+        "count": [alphanumeric],
+        "size": [alphanumeric],  
+        "posts": []  
+    }
+    ```  
+  ***Example:***  
+    ```
+    {
+        "query": "posts",
+        "count": 0,
+        "size": 50,
+        "posts": []
+    }
+    ```  
 
-## */posts/{post_id}/comments*
-### GET
-Access to the comments in a post
-### POST
-Add comment to the current post
-```
-{
-    "query": "addComment",
-    "post":"http://whereitcamefrom.com/posts/zzzzz",
-    "comment":{
+**Display visible posts to user**
+----
+* **Note**  
+Display posts that are visible to the currently authenticated user  
+* **URL**  
+`/author/posts`
+* **Method**
+  
+  `GET` 
+  
+*  **URL Params:**
+`format="json" or "api"` 
+
+   **Required:**
+    None 
+
+* **Data Params:**
+    None
+
+* **Success Response:**
+  
+  * **Code:** 200 <br />
+    **Content:**  
+    ```
+    {
+        "id": [uuid],
+        "host": [url],
+        "displayName": [string],
+        "url": [url],
+        "friends": [],
+        "github": [url],
+        "firstName": [string],
+        "lastName": [string],
+        "email": [string],
+        "bio": [string]
+    }
+    ```  
+    ***Example:***  
+    ```
+    {
+        "id": "944e7d63-529d-4d8b-ae05-5ba887a41e8d",
+        "host": "example.com",
+        "displayName": "admin",
+        "url": "example.com/author/944e7d63-529d-4d8b-ae05-5ba887a41e8d",
+        "friends": [],
+        "github": "",
+        "firstName": "",
+        "lastName": "",
+        "email": "",
+        "bio": ""
+    }
+    ```  
+
+**Display a specific post**
+----
+* **Note**  
+Needed for FOAF calls (POST)
+* **URL**  
+`/posts/{post_id}`
+* **Method**
+  `GET` | `POST`
+*  **URL Params**  
+    `format="json" or "api"`   
+    `post_id`  
+   **Required**  
+    `post_id`
+
+* **Success Response:**
+  
+  * **Code:** 200 <br />
+    **Content:**  
+    ```
+    {
+        "query":[string],
+        "postid":[uuid],
+        "url":[url]],
+        "author": {
+            "id": [uuid],
+            "url": [url],
+            "host": [url],
+            "displayName": [string],
+            "github": [url]
+        },
+        "friends": [list]
+    }
+    ```  
+    ***Example:***  
+    ```
+    {
+        "query":"getPost",
+        "postid":"82cfd30f-0f3d-4628-9538-833f915172a2",
+        "url":"http://127.0.0.1:8000/posts/82cfd30f-0f3d-4628-9538-833f915172a2",
         "author": {
             "id": "baecbb94-3dd7-4ad2-8297-81dbf6c89574",
             "url": "http://example.com/author/baecbb94-3dd7-4ad2-8297-81dbf6c89574",
@@ -86,67 +216,234 @@ Add comment to the current post
             "displayName": "Hello World",
             "github": ""
         },
-        "comment":"Sick Olde English",
-        "published":"2015-03-09T13:07:04+00:00",
-        "id":"de305d54-75b4-431b-adb2-eb6b9e546013"
+        "friends": [
+            "http://127.0.0.1:8000/author/cc822799-216b-4a84-838f-20d5942a534a"
+        ]
     }
-}
-```
+    ```  
+**Comment of a post**
+----
+* **Note**  
+Access to the comments in a post or add new comments  
+* **URL**  
+`/posts/{post_id}/comments`
+* **Method**  
+  `GET` |  `POST`
+  
+*  **URL Params**  
+`format="json" or "api"`  
+`post_id`   
+   **Required**  
+    `post_id` 
 
-## */author/{author_id}/friends/*
-### GET
-Friends of the author with id={author_id}
-### POST
-Ask if anyone in the list is a friend of {author_id}
-```
-{
-	"query":"friends",
-	"author":"baecbb94-3dd7-4ad2-8297-81dbf6c89574",
-	"authors": [
-        "http://127.0.0.1:8000/author/506c567d-b6f2-4cd4-b7ce-7f3f18d7b0ee",
-        "http://127.0.0.1:8000/author/cc822799-216b-4a84-838f-20d5942a534a"
-  	]
-}
-```
+* **Data Params**  
+    ```
+    
+    ```
+    ***Example***
+    ```
+    
+    ```
 
-## */author/{author_id}/friends/{author_id2}*
-### POST
-Ask if {author_id} and {author_id2} are friends
-```
-{
-    "query":"getPost",
-    "postid":"82cfd30f-0f3d-4628-9538-833f915172a2",
-    "url":"http://127.0.0.1:8000/posts/82cfd30f-0f3d-4628-9538-833f915172a2",
-    "author": {
-        "id": "baecbb94-3dd7-4ad2-8297-81dbf6c89574",
-        "url": "http://example.com/author/baecbb94-3dd7-4ad2-8297-81dbf6c89574",
-        "host": "http://example.com",
-        "displayName": "Hello World",
-        "github": ""
-    },
-    "friends": [
-        "http://127.0.0.1:8000/author/cc822799-216b-4a84-838f-20d5942a534a"
-    ]
-}
-```
+* **Success Response:**
+  
+  * **Code:** 200 <br />
+    **Content:**  
+    ```
+    {
+        "query": [string],
+        "post":[url],
+        "comment":{
+            "author": {
+                "id": [uuid],
+                "url": [url],
+                "host": [url],
+                "displayName": [string],
+                "github": ""
+            },
+            "comment":[string],
+            "published":[datetime],
+            "id":[uuid]
+        }
+    }
+    ```  
+  ***Example:***  
+    ```
+    {
+        "query": "addComment",
+        "post":"http://whereitcamefrom.com/posts/zzzzz",
+        "comment":{
+            "author": {
+                "id": "baecbb94-3dd7-4ad2-8297-81dbf6c89574",
+                "url": "http://example.com/author/baecbb94-3dd7-4ad2-8297-81dbf6c89574",
+                "host": "http://example.com",
+                "displayName": "Hello World",
+                "github": ""
+            },
+            "comment":"Sick Olde English",
+            "published":"2015-03-09T13:07:04+00:00",
+            "id":"de305d54-75b4-431b-adb2-eb6b9e546013"
+        }
+    }
+    ```  
 
-## */friendrequest*
-### POST
-Make a friend request
-```
-{
-    "query":"friendrequest",
-    "author": {
-      "id": "506c567d-b6f2-4cd4-b7ce-7f3f18d7b0ee",
+**FOAF**
+----
+* **Note**  
+Friends of the author with id={author_id} (GET)  
+Ask if anyone in the list is a friend of {author_id} (POST)
+* **URL**  
+`/author/{author_id}/friends/`
+* **Method**
+  
+  `GET` |  `POST`
+  
+*  **URL Params**  
+`format="json" or "api"`   
+`author_id` 
+
+   **Required**  
+    `author_id` 
+ 
+
+* **Data Params**  
+    ```
+    ```
+    ***Example***
+    ```
+    ```
+* **Success Response:**
+  * **Code:** 200 <br />
+    **Content:**  
+    ```
+    {
+	    "query":[string],
+	    "author":[uuid],
+	    "authors": [
+            [list of urls]
+  	    ]
+    }
+    ```  
+  ***Example:***  
+    ```
+    {
+	    "query":"friends",
+	    "author":"baecbb94-3dd7-4ad2-8297-81dbf6c89574",
+	    "authors": [
+            "http://127.0.0.1:8000/author/506c567d-b6f2-4cd4-b7ce-7f3f18d7b0ee",
+            "http://127.0.0.1:8000/author/cc822799-216b-4a84-838f-20d5942a534a"
+  	    ]
+    }
+    ```  
+**Check FOAF**
+----
+
+* **URL**  
+`/author/{author_id}/friends/{author_id2}`
+* **Note**  
+Ask if {author_id} and {author_id2} are friends  
+* **Method**  
+  `POST`  
+*  **URL Params**  
+`format="json" or "api"`   
+`author_id`  
+`author_id2`   
+   **Required**  
+    `author_id`  
+`author_id2` 
+
+* **Success Response:**
+  
+  * **Code:** 200 <br />
+    **Content:**  
+    ```
+    {
+        "query":[string],
+        "postid":[uuid],
+        "url":[url],
+        "author": {
+            "id": [uuid],
+            "url": [url],
+            "host": [url],
+            "displayName": [string],
+            "github": [url]
+        },
+        "friends": [list of url]
+    }
+    ```  
+    ***Example:***  
+    ```
+    {
+        "query":"getPost",
+        "postid":"82cfd30f-0f3d-4628-9538-833f915172a2",
+        "url":"http://127.0.0.1:8000/posts/82cfd30f-0f3d-4628-9538-833f915172a2",
+        "author": {
+            "id": "baecbb94-3dd7-4ad2-8297-81dbf6c89574",
+            "url": "http://example.com/author/baecbb94-3dd7-4ad2-8297-81dbf6c89574",
+            "host": "http://example.com",
+            "displayName": "Hello World",
+            "github": ""
+        },
+        "friends": [
+            "http://127.0.0.1:8000/author/cc822799-216b-4a84-838f-20d5942a534a"
+        ]
+    }   
+    ```  
+
+**Friend Request**
+----
+* **Note**  
+Make a friend request  
+* **URL**  
+`/friendrequest`
+* **Method**  
+  `POST`
+  
+*  **URL Params**  
+`format="json" or "api"`  
+* **Data Params**  
+    ```
+    ```
+    ***Example***
+    ```
+    ```
+
+* **Success Response:**
+  
+  * **Code:** 200 <br />
+    **Content:**  
+    ```
+    {
+        "query":[string],
+        "author": {
+        "id": [uuid],
+        "host": [url],
+        "displayName": [string],
+        "url": [url]
+        },
+        "friend": {
+            "id": [uuid],
+            "host": [url],
+            "displayName": [string],
+            "url": [url]
+        }
+    }
+    ```  
+    ***Example:***  
+    ```
+    {
+        "query":"friendrequest",
+        "author": {
+        "id": "506c567d-b6f2-4cd4-b7ce-7f3f18d7b0ee",
         "host": "http://127.0.0.1:8000",
         "displayName": "4",
         "url": "http://127.0.0.1:8000/author/506c567d-b6f2-4cd4-b7ce-7f3f18d7b0ee"
-    },
-    "friend": {
-        "id": "baecbb94-3dd7-4ad2-8297-81dbf6c89574",
-        "host": "http://example.com",
-        "displayName": "Hello World",
-        "url": "http://example.com/author/baecbb94-3dd7-4ad2-8297-81dbf6c89574"
+        },
+        "friend": {
+            "id": "baecbb94-3dd7-4ad2-8297-81dbf6c89574",
+            "host": "http://example.com",
+            "displayName": "Hello World",
+            "url": "http://example.com/author/baecbb94-3dd7-4ad2-8297-81dbf6c89574"
+        }
     }
-}
-```
+    ```  
