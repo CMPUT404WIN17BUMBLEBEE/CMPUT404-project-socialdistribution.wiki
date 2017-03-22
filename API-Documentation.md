@@ -7,7 +7,8 @@ License: [Apache](https://www.apache.org/licenses/LICENSE-2.0
 
 
 # BasePath:  */api*
-
+# Navigation  
+[API Root](#api-root)  
 **API Root**
 ----
 
