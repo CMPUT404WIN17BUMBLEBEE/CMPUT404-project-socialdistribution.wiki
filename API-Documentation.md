@@ -21,7 +21,7 @@ License: [Apache](https://www.apache.org/licenses/LICENSE-2.0
 ----
 
 * **URL**  
-`/posts`
+`/posts/`
 * **Method**
   
   `GET` |  `POST`
@@ -101,7 +101,7 @@ License: [Apache](https://www.apache.org/licenses/LICENSE-2.0
 * **Note**  
 Display posts that are visible to the currently authenticated user  
 * **URL**  
-`/author/posts`
+`/author/posts/`
 * **Method**
   
   `GET` 
@@ -154,7 +154,7 @@ Display posts that are visible to the currently authenticated user
 * **Note**  
 Needed for FOAF calls (POST)
 * **URL**  
-`/posts/{post_id}`
+`/posts/{post_id}/`
 * **Method**
   `GET` | `POST`
 *  **URL Params**  
@@ -205,7 +205,7 @@ Needed for FOAF calls (POST)
 * **Note**  
 Access to the comments in a post or add new comments  
 * **URL**  
-`/posts/{post_id}/comments`
+`/posts/{post_id}/comments/`
 * **Method**  
   `GET` |  `POST`
   
@@ -318,7 +318,7 @@ Ask if anyone in the list is a friend of {author_id} (POST)
 ----
 
 * **URL**  
-`/author/{author_id}/friends/{author_id2}`
+`/author/{author_id}/friends/{author_id2}/`
 * **Note**  
 Ask if {author_id} and {author_id2} are friends  
 * **Method**  
@@ -374,7 +374,7 @@ Ask if {author_id} and {author_id2} are friends
 * **Note**  
 Make a friend request  
 * **URL**  
-`/friendrequest`
+`/friendrequest/`
 * **Method**  
   `POST`
   
@@ -432,7 +432,7 @@ Make a friend request
 * **Note**  
 Enables viewing of an author's profile by author_id  
 * **URL**  
-`/author/{author_id}`
+`/author/{author_id}/`
 * **Method**
   
   `GET` 
