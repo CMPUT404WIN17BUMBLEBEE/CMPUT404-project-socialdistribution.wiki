@@ -8,45 +8,15 @@ License: [Apache](https://www.apache.org/licenses/LICENSE-2.0
 
 # BasePath:  */api*
 # Navigation  
-[API Root](https://github.com/CMPUT404WIN17BUMBLEBEE/CMPUT404-project-socialdistribution/wiki/API-Documentation#api-root)  
 [Display public posts](https://github.com/CMPUT404WIN17BUMBLEBEE/CMPUT404-project-socialdistribution/wiki/API-Documentation#display-public-posts)  
 [Display visible posts to user](https://github.com/CMPUT404WIN17BUMBLEBEE/CMPUT404-project-socialdistribution/wiki/API-Documentation#display-visible-posts-to-user)  
 [Display a specific post](https://github.com/CMPUT404WIN17BUMBLEBEE/CMPUT404-project-socialdistribution/wiki/API-Documentation#display-a-specific-post)  
 [Comment of a post](https://github.com/CMPUT404WIN17BUMBLEBEE/CMPUT404-project-socialdistribution/wiki/API-Documentation#comment-of-a-post)  
 [Friends of a friend](https://github.com/CMPUT404WIN17BUMBLEBEE/CMPUT404-project-socialdistribution/wiki/API-Documentation#foaf)  
 [Check FOAF](https://github.com/CMPUT404WIN17BUMBLEBEE/CMPUT404-project-socialdistribution/wiki/API-Documentation#check-foaf)  
-[Friend Request](https://github.com/CMPUT404WIN17BUMBLEBEE/CMPUT404-project-socialdistribution/wiki/API-Documentation#friend-request)  
+[Friend Request](https://github.com/CMPUT404WIN17BUMBLEBEE/CMPUT404-project-socialdistribution/wiki/API-Documentation#friend-request)
+[Profile](https://github.com/CMPUT404WIN17BUMBLEBEE/CMPUT404-project-socialdistribution/wiki/API-Documentation#profile)  
 
-**API Root**
-----
-
-* **URL**  
-`/`
-* **Method**
-  
-  `GET` 
-  
-*  **URL Params**  
-`format="json" or "api"` 
-
-* **Data Params**  
-    None
-
-* **Success Response:**
-  
-  * **Code:** 200 <br />
-    **Content:**  
-    ```
-    {  
-        "author": [url]    
-    }
-    ```  
-  **Example:**  
-    ```
-    {  
-        "author": "http://127.0.0.1:8000/api/author/"  
-    }
-    ```  
 **Display public posts**
 ----
 
@@ -455,4 +425,62 @@ Make a friend request
             "url": "http://example.com/author/baecbb94-3dd7-4ad2-8297-81dbf6c89574"
         }
     }
+    ```  
+
+**Profile**
+----
+* **Note**  
+Enables viewing of an author's profile by author_id  
+* **URL**  
+`/author/{author_id}`
+* **Method**
+  
+  `GET` 
+  
+*  **URL Params:**
+`author_id` 
+
+   **Required:**
+`author_id` 
+
+* **Success Response:**
+  
+  * **Code:** 200 <br />
+    **Content:**  
+    ```
+    {
+        "id": [uuid],
+        "host": [url],
+        "displayName": [string],
+        "url": [url],
+        "friends": [],
+        "github": [url],
+        "firstName": [string],
+        "lastName": [string],
+        "email": [string],
+        "bio": [string]
+    }
+    ```  
+    ***Example:***  
+    ```
+    {
+        "id": "ebf0d11b-8b80-448b-8325-11179476a091",
+        "host": "https://secret-crag-38714.herokuapp.com/",
+        "displayName": "harry",
+        "url": "https://secret-crag-38714.herokuapp.com/author/ebf0d11b-8b80-448b-8325-11179476a091",
+        "friends": [
+            {
+                "id": "7f4843ce-8f2e-4bab-9398-616134e574c1",
+                "url": "https://secret-crag-38714.herokuapp.com/author/7f4843ce-8f2e-4bab-9398-616134e574c1",
+                "host": "https://secret-crag-38714.herokuapp.com/",
+                "displayName": "ron",
+                "github": ""
+            }
+        ],
+        "github": "",
+        "firstName": "",
+        "lastName": "",
+        "email": "",
+        "bio": ""
+    },
     ```  
