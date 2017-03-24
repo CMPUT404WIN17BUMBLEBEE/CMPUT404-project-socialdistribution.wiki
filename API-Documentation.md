@@ -352,7 +352,7 @@ Ask if {author_id} and {author_id2} are friends
     }
     ```  
     ***Example:***  
-    ```
+```
 {
     "query":"getPost",
     "postid":"44778723-df63-45a0-b12d-ca8f658f5331",
@@ -368,7 +368,7 @@ Ask if {author_id} and {author_id2} are friends
         "http://127.0.0.1:8000/author/23668414-8f9e-40c7-a2a0-ae4bf1025390"
     ]
 }  
-    ```  
+```  
 
 **Friend Request**
 ----
