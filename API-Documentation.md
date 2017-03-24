@@ -185,20 +185,21 @@ Needed for FOAF calls (POST)
     ***Example:***  
     ```
     {
-        "query":"getPost",
-        "postid":"82cfd30f-0f3d-4628-9538-833f915172a2",
-        "url":"http://127.0.0.1:8000/posts/82cfd30f-0f3d-4628-9538-833f915172a2",
-        "author": {
-            "id": "baecbb94-3dd7-4ad2-8297-81dbf6c89574",
-            "url": "http://example.com/author/baecbb94-3dd7-4ad2-8297-81dbf6c89574",
-            "host": "http://example.com",
-            "displayName": "Hello World",
-            "github": ""
-        },
-        "friends": [
-            "http://127.0.0.1:8000/author/cc822799-216b-4a84-838f-20d5942a534a"
-        ]
-    }
+{
+    "query":"getPost",
+    "postid":"44778723-df63-45a0-b12d-ca8f658f5331",
+    "url":"http://127.0.0.1:8000/posts/44778723-df63-45a0-b12d-ca8f658f5331",
+    "author": {
+        "id": "3f8f6af9-f4aa-4048-8a06-e76c592a955b",
+        "url": "http://127.0.0.1:8000/author/3f8f6af9-f4aa-4048-8a06-e76c592a955b",
+        "host": "http://127.0.0.1:8000/",
+        "displayName": "ginny",
+        "github": ""
+    },
+    "friends": [
+        "http://127.0.0.1:8000/author/23668414-8f9e-40c7-a2a0-ae4bf1025390"
+    ]
+}
     ```  
 **Comment of a post**
 ----
