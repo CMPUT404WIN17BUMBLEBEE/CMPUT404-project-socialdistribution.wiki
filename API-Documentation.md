@@ -696,6 +696,26 @@ Access to the comments in a post or add new comments
     }
     ```  
 
+* **Failure Response:**
+  
+  * **Code:** 403 <br />
+    **Content:**  
+    ```
+    {
+	    "query": [string],
+        "success":[boolean],
+        "message":[string]
+    }
+    ```
+    ***Example***
+    ```
+    {
+	    "query": "addComment",
+        "success":false,
+        "message":"Comment not allowed"
+    }
+    ```
+
 **FOAF**
 ----
 * **Note**  
