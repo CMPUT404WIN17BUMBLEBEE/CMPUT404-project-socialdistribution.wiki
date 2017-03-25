@@ -693,14 +693,14 @@ Make a friend request
             "url": "http://127.0.0.1:8000/api/author/506c567d-b6f2-4cd4-b7ce-7f3f18d7b0ee",
             "host": "http://127.0.0.1:8000",
             "displayName": "author1",
-            "github": ""
+            "github": "github.com/author1"
         },
         "friend": {
-            "id": null,
-            "url": "",
-            "host": "",
-            "displayName": "",
-            "github": ""
+            "id": "44778723-df63-45a0-b12d-ca8f658f5331",
+            "url": "http://127.0.0.1:8000/api/author/44778723-df63-45a0-b12d-ca8f658f5331",
+            "host": "http://127.0.0.1:8000",
+            "displayName": "author2",
+            "github": "github.com/author2"
         }
     }
     ```
