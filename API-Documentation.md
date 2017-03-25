@@ -21,10 +21,10 @@ License: [Apache](https://www.apache.org/licenses/LICENSE-2.0
 ----
 
 * **URL**  
-`/posts/`
+`/api/posts/`
 * **Method**
   
-  `GET` 
+  `GET` | `POST` | `HEAD`
   
 *  **URL Params:**
     None
@@ -95,50 +95,37 @@ License: [Apache](https://www.apache.org/licenses/LICENSE-2.0
     ***Example:***  
     ```
     {
-        "query": "posts",
-        "count": 1,
-        "size": 50,
-        "posts": [
-            {
-                "title": "Hello World",
-                "source": "1",
-                "origin": "1",
-                "description": "1",
-                "contentType": "text/plain",
-                "content": "Hello World",
-                "author": {
-                    "id": "a87919c1-7ab7-4f7c-a98d-dc5b3fe377d9",
-                    "url": "http://127.0.0.1:8000/author/a87919c1-7ab7-4f7c-a98d-dc5b3fe377d9",
-	                "host": "http://127.0.0.1:8000/",
-	                "displayName": "ron",
-	                "github": ""
-	            },
-	            "categories": "[]",
-	            "count": 0,
-	            "size": 5,
-	            "next": "http://127.0.0.1:8000/posts/44778723-df63-45a0-b12d-ca8f658f5331/comments",
-	            "comments": [
-                        {
-                            "author": {
-                                "id": "3f8f6af9-f4aa-4048-8a06-e76c592a955b",
-                                "url": "http://127.0.0.1:8000/author/3f8f6af9-f4aa-4048-8a06-e76c592a955b",
-                                "host": "http://127.0.0.1:8000/",
-                                "displayName": "ginny",
-                                "github": ""
-                            },
-                            "content": "comment",
-                            "published": "2017-03-25T18:02:25.879875Z",
-                            "id": "69cbd057-b37a-40b0-b2ff-4ef1d1dd3533"
-                        }
-                    ],
-	            "published": "2017-03-24T02:26:07.844436Z",
-	            "id": "44778723-df63-45a0-b12d-ca8f658f5331",
-	            "visibility": "PUBLIC",
-	            "visibleTo": "[]",
-	            "unlisted": false
-            }
-        ]
-    }
+    "query": "posts",
+    "count": 1,
+    "size": 50,
+    "posts": [
+        {
+            "title": "hi~~~",
+            "source": "I donno",
+            "origin": "I donno",
+            "description": "I donno",
+            "contentType": "text/plain",
+            "content": "hi hello blahblahblah",
+            "author": {
+                "id": "48115b8a-da8c-4dd4-90dc-acad67d84e98",
+                "url": "http://example.comauthor/48115b8a-da8c-4dd4-90dc-acad67d84e98",
+                "host": "http://example.com",
+                "displayName": "Michael",
+                "github": ""
+            },
+            "categories": "[]",
+            "count": 0,
+            "size": 5,
+            "next": "http://example.composts/0e857a49-5188-4d32-81b5-4a874caef760/comments",
+            "comments": [],
+            "published": "2017-03-25T21:36:29.822951Z",
+            "id": "0e857a49-5188-4d32-81b5-4a874caef760",
+            "visibility": "PUBLIC",
+            "visibleTo": "[]",
+            "unlisted": false
+        }
+    ]
+}
     ```  
 
 **Display visible posts to user**
@@ -660,10 +647,8 @@ Make a friend request
 * **URL**  
 `/friendrequest/`
 * **Method**  
-  `POST` | `OPTIONS`
-  
-*  **URL Params**  
-`format="json" or "api"`  
+  `POST` 
+   
 * **Data Params**  
     ```
     {
@@ -729,7 +714,7 @@ Enables viewing of an author's profile by author_id
 `/author/{author_id}/`
 * **Method**
   
-  `GET`| `PUT` | `PATCH` | `DELETE` | `OPTIONS`
+  `GET`| `PUT` | `PATCH` | `DELETE`  
   
 *  **URL Params:**
 `author_id`  
