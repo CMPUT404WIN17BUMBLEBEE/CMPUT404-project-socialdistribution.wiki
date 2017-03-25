@@ -44,6 +44,8 @@ License: [Apache](https://www.apache.org/licenses/LICENSE-2.0
         "query": [string],  
         "count": [int],
         "size": [int],  
+        "next": [url],
+        "previous": [url],
         "posts": [
             {
                 "title": [string],
@@ -77,7 +79,7 @@ License: [Apache](https://www.apache.org/licenses/LICENSE-2.0
                         "github": [url]
                     },
                     "content": [string],
-                    "date_created": [datetime],
+                    "published": [datetime],
                     "id": [uuid]
                     }
                 ],
@@ -125,7 +127,7 @@ License: [Apache](https://www.apache.org/licenses/LICENSE-2.0
                                 "github": ""
                             },
                             "content": "comment",
-                            "date_created": "2017-03-25T18:02:25.879875Z",
+                            "published": "2017-03-25T18:02:25.879875Z",
                             "id": "69cbd057-b37a-40b0-b2ff-4ef1d1dd3533"
                         }
                     ],
@@ -155,40 +157,109 @@ Display posts that are visible to the currently authenticated user
    **Required:**
     None 
 
-* **Data Params:**
-    None
-
 * **Success Response:**
   
   * **Code:** 200 <br />
     **Content:**  
     ```
-    {
-        "id": [uuid],
-        "host": [url],
-        "displayName": [string],
-        "url": [url],
-        "friends": [],
-        "github": [url],
-        "firstName": [string],
-        "lastName": [string],
-        "email": [string],
-        "bio": [string]
+    {  
+        "query": [string],  
+        "count": [int],
+        "size": [int],  
+        "next": [url],
+        "previous": [url],
+        "posts": [
+            {
+                "title": [string],
+                "source": [url],
+                "origin": [url],
+                "description": [string],
+                "contentType": [text/markdown, 
+                                text/plain, 
+                                application/base64, 
+                                image/png;base64, 
+                                image/jpeg;base64]
+                "content": [string],
+                "author": {
+                    "id": [uuid],
+                    "url": [url],
+	                "host": [url],
+	                "displayName": [string],
+	                "github": [url]
+	            },
+	            "categories": [list of strings],
+	            "count": [int],
+	            "size": [int],
+	            "next": [url],
+	            "comments": [
+                    {
+                    "author": {
+                        "id": [uuid],
+                        "url": [url],
+                        "host": [url],
+                        "displayName": [string],
+                        "github": [url]
+                    },
+                    "content": [string],
+                    "published": [datetime],
+                    "id": [uuid]
+                    }
+                ],
+	            "published": [datetime],
+	            "id": [uuid],
+	            "visibility": [PUBLIC, FOAF, FRIENDS, PRIVATE, SERVERONLY]
+	            "visibleTo": [list of urls],
+	            "unlisted": [boolean]
+	        }
+        ]  
     }
     ```  
     ***Example:***  
     ```
     {
-        "id": "944e7d63-529d-4d8b-ae05-5ba887a41e8d",
-        "host": "example.com",
-        "displayName": "admin",
-        "url": "example.com/author/944e7d63-529d-4d8b-ae05-5ba887a41e8d",
-        "friends": [],
-        "github": "",
-        "firstName": "",
-        "lastName": "",
-        "email": "",
-        "bio": ""
+        "query": "posts",
+        "count": 1,
+        "size": 50,
+        "posts": [
+            {
+                "title": "Hello World",
+                "source": "1",
+                "origin": "1",
+                "description": "1",
+                "contentType": "text/plain",
+                "content": "Hello World",
+                "author": {
+                    "id": "a87919c1-7ab7-4f7c-a98d-dc5b3fe377d9",
+                    "url": "http://127.0.0.1:8000/author/a87919c1-7ab7-4f7c-a98d-dc5b3fe377d9",
+	                "host": "http://127.0.0.1:8000/",
+	                "displayName": "ron",
+	                "github": ""
+	            },
+	            "categories": "[]",
+	            "count": 0,
+	            "size": 5,
+	            "next": "http://127.0.0.1:8000/posts/44778723-df63-45a0-b12d-ca8f658f5331/comments",
+	            "comments": [
+                        {
+                            "author": {
+                                "id": "3f8f6af9-f4aa-4048-8a06-e76c592a955b",
+                                "url": "http://127.0.0.1:8000/author/3f8f6af9-f4aa-4048-8a06-e76c592a955b",
+                                "host": "http://127.0.0.1:8000/",
+                                "displayName": "ginny",
+                                "github": ""
+                            },
+                            "content": "comment",
+                            "published": "2017-03-25T18:02:25.879875Z",
+                            "id": "69cbd057-b37a-40b0-b2ff-4ef1d1dd3533"
+                        }
+                    ],
+	            "published": "2017-03-24T02:26:07.844436Z",
+	            "id": "44778723-df63-45a0-b12d-ca8f658f5331",
+	            "visibility": "PUBLIC",
+	            "visibleTo": "[]",
+	            "unlisted": false
+            }
+        ]
     }
     ```  
 
@@ -199,9 +270,104 @@ Needed for FOAF calls (POST)
 * **URL**  
 `/posts/{post_id}/`
 * **Method**
-  `GET` | `POST`
+  `GET`
 *  **URL Params**  
-    `format="json" or "api"`   
+    `post_id`  
+   **Required**  
+    `post_id`
+
+* **Success Response:**
+  
+  * **Code:** 200 <br />
+    **Content:**  
+    ```
+    {
+        "title": [string],
+        "source": [url],
+        "origin": [url],
+        "description": [string],
+        "contentType": [text/markdown, 
+                        text/plain, 
+                        application/base64, 
+                        image/png;base64, 
+                        image/jpeg;base64]
+        "content": [string],
+        "author": {
+            "id": [uuid],
+            "url": [url],
+            "host": [url],
+            "displayName": [string],
+            "github": [url]
+        },
+        "categories": [list of strings],
+        "count": [int],
+        "size": [int],
+        "next": [url],
+        "comments": [
+            {
+            "author": {
+                "id": [uuid],
+                "url": [url],
+                "host": [url],
+                "displayName": [string],
+                "github": [url]
+            },
+            "content": [string],
+            "published": [datetime],
+            "id": [uuid]
+            }
+        ],
+        "published": [datetime],
+        "id": [uuid],
+        "visibility": [PUBLIC, FOAF, FRIENDS, PRIVATE, SERVERONLY]
+        "visibleTo": [list of urls],
+        "unlisted": [boolean]
+    }
+    ```  
+    ***Example:***  
+    ```
+    {
+        "title": "Hello World",
+        "source": "1",
+        "origin": "1",
+        "description": "1",
+        "contentType": "text/plain",
+        "content": "Hello World",
+        "author": {
+            "id": "a87919c1-7ab7-4f7c-a98d-dc5b3fe377d9",
+            "url": "http://127.0.0.1:8000/author/a87919c1-7ab7-4f7c-a98d-dc5b3fe377d9",
+            "host": "http://127.0.0.1:8000/",
+            "displayName": "ron",
+            "github": ""
+        },
+        "categories": "[]",
+        "count": 1,
+        "size": 5,
+        "next": "http://127.0.0.1:8000/posts/44778723-df63-45a0-b12d-ca8f658f5331/comments",
+        "comments": [
+            {
+                "author": {
+                    "id": "3f8f6af9-f4aa-4048-8a06-e76c592a955b",
+                    "url": "http://127.0.0.1:8000/author/3f8f6af9-f4aa-4048-8a06-e76c592a955b",
+                    "host": "http://127.0.0.1:8000/",
+                    "displayName": "ginny",
+                    "github": ""
+                },
+                "content": "comment",
+                "published": "2017-03-25T18:02:25.879875Z",
+                "id": "69cbd057-b37a-40b0-b2ff-4ef1d1dd3533"
+            }
+        ],
+        "published": "2017-03-24T02:26:07.844436Z",
+        "id": "44778723-df63-45a0-b12d-ca8f658f5331",
+        "visibility": "PUBLIC",
+        "visibleTo": "[]",
+        "unlisted": false
+    }
+    ```  
+* **Method**
+ `POST`
+*  **URL Params**  
     `post_id`  
    **Required**  
     `post_id`
@@ -222,7 +388,7 @@ Needed for FOAF calls (POST)
             "displayName": [string],
             "github": [url]
         },
-        "friends": [list]
+        "friends": [list of urls]
     }
     ```  
     ***Example:***  
@@ -243,6 +409,7 @@ Needed for FOAF calls (POST)
         ]
     }  
     ```  
+
 **Comment of a post**
 ----
 * **Note**  
@@ -250,11 +417,67 @@ Access to the comments in a post or add new comments
 * **URL**  
 `/posts/{post_id}/comments/`
 * **Method**  
-  `GET` |  `POST`
+  `GET`
   
 *  **URL Params**  
-`format="json" or "api"`  
-`post_id`   
+    `post_id`   
+   **Required**  
+    `post_id` 
+
+* **Success Response:**
+  
+  * **Code:** 200 <br />
+    **Content:**  
+    ```
+    {
+        "query": [string],
+        "count": [int],
+        "size": [int],
+        "next": [url],
+        "previous": [url],
+        "comments": [
+            {
+                "author": {
+                    "id": "3f8f6af9-f4aa-4048-8a06-e76c592a955b",
+                    "url": "http://127.0.0.1:8000/author/3f8f6af9-f4aa-4048-8a06-e76c592a955b",
+                    "host": "http://127.0.0.1:8000/",
+                    "displayName": "ginny",
+                    "github": ""
+                },
+                "content": "comment",
+                "published": "2017-03-25T18:02:25.879875Z",
+                "id": "69cbd057-b37a-40b0-b2ff-4ef1d1dd3533"
+            }
+        ]
+    }
+    ```  
+  ***Example:***  
+    ```
+    {
+        "query": "comments",
+        "count": 1,
+        "size": 50,
+        "comments": [
+            {
+                "author": {
+                    "id": "3f8f6af9-f4aa-4048-8a06-e76c592a955b",
+                    "url": "http://127.0.0.1:8000/author/3f8f6af9-f4aa-4048-8a06-e76c592a955b",
+                    "host": "http://127.0.0.1:8000/",
+                    "displayName": "ginny",
+                    "github": ""
+                },
+                "content": "comment",
+                "published": "2017-03-25T18:02:25.879875Z",
+                "id": "69cbd057-b37a-40b0-b2ff-4ef1d1dd3533"
+            }
+        ]
+    }
+    ```  
+* **Method**  
+    `POST`
+  
+*  **URL Params**  
+    `post_id`   
    **Required**  
     `post_id` 
 
@@ -264,7 +487,25 @@ Access to the comments in a post or add new comments
     ```
     ***Example***
     ```
-    
+    {
+        "query": "comments",
+        "count": 1,
+        "size": 50,
+        "comments": [
+            {
+                "author": {
+                    "id": "3f8f6af9-f4aa-4048-8a06-e76c592a955b",
+                    "url": "http://127.0.0.1:8000/author/3f8f6af9-f4aa-4048-8a06-e76c592a955b",
+                    "host": "http://127.0.0.1:8000/",
+                    "displayName": "ginny",
+                    "github": ""
+                },
+                "content": "comment",
+                "published": "2017-03-25T18:02:25.879875Z",
+                "id": "69cbd057-b37a-40b0-b2ff-4ef1d1dd3533"
+            }
+        ]
+    }
     ```
 
 * **Success Response:**
