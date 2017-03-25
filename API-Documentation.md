@@ -380,7 +380,7 @@ Needed for FOAF calls (POST)
     {
         "query":[string],
         "postid":[uuid],
-        "url":[url]],
+        "url":[url],
         "author": {
             "id": [uuid],
             "url": [url],
@@ -660,15 +660,49 @@ Make a friend request
 * **URL**  
 `/friendrequest/`
 * **Method**  
-  `POST`
+  `POST` | `OPTIONS`
   
 *  **URL Params**  
 `format="json" or "api"`  
 * **Data Params**  
     ```
+    {
+        "query": "",
+        "author": {
+            "id": [uuid],
+            "url": [url],
+            "host": [url],
+            "displayName": [string],
+            "github": [url]
+        },
+        "friend": {
+            "id": [uuid],
+            "url": [url],
+            "host": [url],
+            "displayName": [string],
+            "github": [url]
+        }
+    }
     ```
     ***Example***
     ```
+    {
+        "query": "",
+        "author": {
+            "id": "506c567d-b6f2-4cd4-b7ce-7f3f18d7b0ee",
+            "url": "http://127.0.0.1:8000/api/author/506c567d-b6f2-4cd4-b7ce-7f3f18d7b0ee",
+            "host": "http://127.0.0.1:8000",
+            "displayName": "author1",
+            "github": ""
+        },
+        "friend": {
+            "id": null,
+            "url": "",
+            "host": "",
+            "displayName": "",
+            "github": ""
+        }
+    }
     ```
 
 * **Success Response:**
@@ -677,37 +711,13 @@ Make a friend request
     **Content:**  
     ```
     {
-        "query":[string],
-        "author": {
-        "id": [uuid],
-        "host": [url],
-        "displayName": [string],
-        "url": [url]
-        },
-        "friend": {
-            "id": [uuid],
-            "host": [url],
-            "displayName": [string],
-            "url": [url]
-        }
+        "detail": [string]
     }
     ```  
     ***Example:***  
     ```
     {
-        "query":"friendrequest",
-        "author": {
-        "id": "506c567d-b6f2-4cd4-b7ce-7f3f18d7b0ee",
-        "host": "http://127.0.0.1:8000",
-        "displayName": "4",
-        "url": "http://127.0.0.1:8000/author/506c567d-b6f2-4cd4-b7ce-7f3f18d7b0ee"
-        },
-        "friend": {
-            "id": "baecbb94-3dd7-4ad2-8297-81dbf6c89574",
-            "host": "http://127.0.0.1:8000",
-            "displayName": "Hello World",
-            "url": "http://example.com/author/baecbb94-3dd7-4ad2-8297-81dbf6c89574"
-        }
+        "detail": "Method \"GET\" not allowed."
     }
     ```  
 
