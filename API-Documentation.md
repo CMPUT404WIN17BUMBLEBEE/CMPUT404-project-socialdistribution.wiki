@@ -90,10 +90,36 @@ License: [Apache](https://www.apache.org/licenses/LICENSE-2.0
     ```
     {
         "query": "posts",
-        "count": 0,
+        "count": 1,
         "size": 50,
-        "posts": []
-    }
+        "posts": [
+            {
+                "title": "Hello World",
+                "source": "1",
+                "origin": "1",
+                "description": "1",
+                "contentType": "text/plain",
+                "content": "Hello World",
+                "author": {
+                    "id": "a87919c1-7ab7-4f7c-a98d-dc5b3fe377d9",
+                    "url": "http://127.0.0.1:8000/author/a87919c1-7ab7-4f7c-a98d-dc5b3fe377d9",
+	            "host": "http://127.0.0.1:8000/",
+	            "displayName": "ron",
+	            "github": ""
+	        },
+	        "categories": "[]",
+	        "count": 0,
+	        "size": 5,
+	        "next": "http://127.0.0.1:8000/posts/44778723-df63-45a0-b12d-ca8f658f5331/comments",
+	        "comments": [],
+	        "published": "2017-03-24T02:26:07.844436Z",
+	        "id": "44778723-df63-45a0-b12d-ca8f658f5331",
+	        "visibility": "PUBLIC",
+	        "visibleTo": "[]",
+	        "unlisted": false
+	    }
+	]
+}
     ```  
 
 **Display visible posts to user**
