@@ -304,8 +304,54 @@ Needed for FOAF calls (POST)
     `post_id`
 
 * **Data Params**  
-    #### POST  
-    ```    
+    *   #### POST  
+        ```    
+            {
+                "title": [string],
+                "source": [string],
+                "origin": [string],
+                "description": [string],
+                "contentType": [text/markdown, text/plain, application/base64, image/png;base64, image/jpeg;base64],
+                "content": [string],
+                "author": {
+                    "id": [uuid],
+                    "url": [url],
+                    "host": [url],
+                    "displayName": [string],
+                    "github": [url]
+                },
+                "categories": [list of strings],
+                "id": [uuid],
+                "visibility": [FRIENDS, PRIVATE, SERVERONLY, PUBLIC],
+                "visibleTo": [list of URIs],
+                "unlisted": [boolean]
+            }
+        ```
+    * ##### Example
+        ```    
+            {
+                "title": "A post title about a post about web dev",
+                "source": "http://lastplaceigotthisfrom.com/post/yyyyy",
+                "origin": "http://whereitcamefrom.com/post/zzzzz",
+                "description": "Description blah blah",
+                "contentType": "text/plain",
+                "content": "",
+                "author": {
+                    "id": "48115b8a-da8c-4dd4-90dc-acad67d84e98",
+                    "url": "http://localhost:8000/api/author/48115b8a-da8c-4dd4-90dc-acad67d84e98",
+                    "host": "http://localhost:8000",
+                    "displayName": "user1",
+                    "github": "http://github.com/user1"
+                },
+                "categories": ["tutorial"]
+                "id": "de305d54-75b4-431b-adb2-eb6b9e546013",
+                "visibility": "PUBLIC",
+                "visibleTo": "",
+                "unlisted": false
+            }
+        ```    
+    * #### PUT/PATCH
+        ```
         {
             "title": [string],
             "source": [string],
@@ -320,92 +366,46 @@ Needed for FOAF calls (POST)
                 "displayName": [string],
                 "github": [url]
             },
-            "categories": [list of strings],
+            "categories": "[]",
+            "count": [int],
+            "size": [int],
+            "next": [url],
+            "comments": [list],
+            "published": [datetime]",
             "id": [uuid],
-            "visibility": [FRIENDS, PRIVATE, SERVERONLY, PUBLIC],
-            "visibleTo": [list of URIs],
+            "visibility": [PUBLIC, FOAF, FRIENDS, PRIVATE, SERVERONLY],
+            "visibleTo": [list of urls],
             "unlisted": [boolean]
         }
-    ```
-    ##### Example
-    ```    
+        ```
+    * ##### Example
+        ```
         {
-            "title": "A post title about a post about web dev",
-            "source": "http://lastplaceigotthisfrom.com/post/yyyyy",
-            "origin": "http://whereitcamefrom.com/post/zzzzz",
-            "description": "Description blah blah",
+            "title": "hi~~~",
+            "source": "I donno",
+            "origin": "I donno",
+            "description": "I donno",
             "contentType": "text/plain",
-            "content": "",
+            "content": "hi hello blahblahblah",
             "author": {
                 "id": "48115b8a-da8c-4dd4-90dc-acad67d84e98",
                 "url": "http://localhost:8000/api/author/48115b8a-da8c-4dd4-90dc-acad67d84e98",
                 "host": "http://localhost:8000",
-                "displayName": "user1",
-                "github": "http://github.com/user1"
+                "displayName": "Michael",
+                "github": "http://github.com/Michael"
             },
-            "categories": ["tutorial"]
-            "id": "de305d54-75b4-431b-adb2-eb6b9e546013",
+            "categories": "[]",
+            "count": 0,
+            "size": 5,
+            "next": "http://example.composts/0e857a49-5188-4d32-81b5-4a874caef760/comments",
+            "comments": [],
+            "published": "2017-03-25T21:36:29.822951Z",
+            "id": "0e857a49-5188-4d32-81b5-4a874caef760",
             "visibility": "PUBLIC",
-            "visibleTo": "",
+            "visibleTo": "[]",
             "unlisted": false
         }
-    ```    
-    #### PUT/PATCH
-    ```
-    {
-        "title": [string],
-        "source": [string],
-        "origin": [string],
-        "description": [string],
-        "contentType": [text/markdown, text/plain, application/base64, image/png;base64, image/jpeg;base64],
-        "content": [string],
-        "author": {
-            "id": [uuid],
-            "url": [url],
-            "host": [url],
-            "displayName": [string],
-            "github": [url]
-        },
-        "categories": "[]",
-        "count": [int],
-        "size": [int],
-        "next": [url],
-        "comments": [list],
-        "published": [datetime]",
-        "id": [uuid],
-        "visibility": [PUBLIC, FOAF, FRIENDS, PRIVATE, SERVERONLY],
-        "visibleTo": [list of urls],
-        "unlisted": [boolean]
-    }
-    ```
-    ##### Example
-    ```
-    {
-        "title": "hi~~~",
-        "source": "I donno",
-        "origin": "I donno",
-        "description": "I donno",
-        "contentType": "text/plain",
-        "content": "hi hello blahblahblah",
-        "author": {
-            "id": "48115b8a-da8c-4dd4-90dc-acad67d84e98",
-            "url": "http://localhost:8000/api/author/48115b8a-da8c-4dd4-90dc-acad67d84e98",
-            "host": "http://localhost:8000",
-            "displayName": "Michael",
-            "github": "http://github.com/Michael"
-        },
-        "categories": "[]",
-        "count": 0,
-        "size": 5,
-        "next": "http://example.composts/0e857a49-5188-4d32-81b5-4a874caef760/comments",
-        "comments": [],
-        "published": "2017-03-25T21:36:29.822951Z",
-        "id": "0e857a49-5188-4d32-81b5-4a874caef760",
-        "visibility": "PUBLIC",
-        "visibleTo": "[]",
-        "unlisted": false
-    }
-    ```
+        ```
 
 
 * **Success Response:**
