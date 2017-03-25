@@ -257,21 +257,21 @@ Display posts that are visible to the currently authenticated user
                 "content": "Hello World",
                 "author": {
                     "id": "a87919c1-7ab7-4f7c-a98d-dc5b3fe377d9",
-                    "url": "http://127.0.0.1:8000/author/a87919c1-7ab7-4f7c-a98d-dc5b3fe377d9",
-	                "host": "http://127.0.0.1:8000/",
+                    "url": "http://localhost:8000/api/author/a87919c1-7ab7-4f7c-a98d-dc5b3fe377d9",
+	                "host": "http://localhost:8000/",
 	                "displayName": "ron",
 	                "github": ""
 	            },
 	            "categories": "[]",
 	            "count": 0,
 	            "size": 5,
-	            "next": "http://127.0.0.1:8000/posts/44778723-df63-45a0-b12d-ca8f658f5331/comments",
+	            "next": "http://localhost:8000/api/posts/44778723-df63-45a0-b12d-ca8f658f5331/comments",
 	            "comments": [
                         {
                             "author": {
                                 "id": "3f8f6af9-f4aa-4048-8a06-e76c592a955b",
-                                "url": "http://127.0.0.1:8000/author/3f8f6af9-f4aa-4048-8a06-e76c592a955b",
-                                "host": "http://127.0.0.1:8000/",
+                                "url": "http://localhost:8000/api/author/3f8f6af9-f4aa-4048-8a06-e76c592a955b",
+                                "host": "http://localhost:8000/",
                                 "displayName": "ginny",
                                 "github": ""
                             },
@@ -295,7 +295,7 @@ Display posts that are visible to the currently authenticated user
 * **Note**  
 Needed for FOAF calls (POST)
 * **URL**  
-`/posts/{post_id}/`
+`/api/posts/{post_id}/`
 * **Method**
   `GET`
 *  **URL Params**  
@@ -362,21 +362,21 @@ Needed for FOAF calls (POST)
         "content": "Hello World",
         "author": {
             "id": "a87919c1-7ab7-4f7c-a98d-dc5b3fe377d9",
-            "url": "http://127.0.0.1:8000/author/a87919c1-7ab7-4f7c-a98d-dc5b3fe377d9",
-            "host": "http://127.0.0.1:8000/",
+            "url": "http://localhost:8000/api/author/a87919c1-7ab7-4f7c-a98d-dc5b3fe377d9",
+            "host": "http://localhost:8000",
             "displayName": "ron",
             "github": ""
         },
         "categories": "[]",
         "count": 1,
         "size": 5,
-        "next": "http://127.0.0.1:8000/posts/44778723-df63-45a0-b12d-ca8f658f5331/comments",
+        "next": "http://localhost:8000/api/posts/44778723-df63-45a0-b12d-ca8f658f5331/comments",
         "comments": [
             {
                 "author": {
                     "id": "3f8f6af9-f4aa-4048-8a06-e76c592a955b",
-                    "url": "http://127.0.0.1:8000/author/3f8f6af9-f4aa-4048-8a06-e76c592a955b",
-                    "host": "http://127.0.0.1:8000/",
+                    "url": "http://localhost:8000/api/author/3f8f6af9-f4aa-4048-8a06-e76c592a955b",
+                    "host": "http://localhost:8000/",
                     "displayName": "ginny",
                     "github": ""
                 },
@@ -423,16 +423,16 @@ Needed for FOAF calls (POST)
     {  
         "query":"getPost",  
         "postid":"44778723-df63-45a0-b12d-ca8f658f5331",
-        "url":"http://127.0.0.1:8000/posts/44778723-df63-45a0-b12d-ca8f658f5331",
+        "url":"http://localhost:8000/api/posts/44778723-df63-45a0-b12d-ca8f658f5331",
         "author": {
             "id": "3f8f6af9-f4aa-4048-8a06-e76c592a955b",
-            "url": "http://127.0.0.1:8000/author/3f8f6af9-f4aa-4048-8a06-e76c592a955b",
-            "host": "http://127.0.0.1:8000/",
+            "url": "http://localhost:8000/api/author/3f8f6af9-f4aa-4048-8a06-e76c592a955b",
+            "host": "http://localhost:8000/",
             "displayName": "ginny",
             "github": ""
         },
         "friends": [
-            "http://127.0.0.1:8000/author/23668414-8f9e-40c7-a2a0-ae4bf1025390"
+            "http://localhost:8000/api/author/23668414-8f9e-40c7-a2a0-ae4bf1025390"
         ]
     }  
     ```  
@@ -442,7 +442,7 @@ Needed for FOAF calls (POST)
 * **Note**  
 Access to the comments in a post or add new comments  
 * **URL**  
-`/posts/{post_id}/comments/`
+`/api/posts/{post_id}/comments/`
 * **Method**  
   `GET`
   
@@ -466,8 +466,8 @@ Access to the comments in a post or add new comments
             {
                 "author": {
                     "id": "3f8f6af9-f4aa-4048-8a06-e76c592a955b",
-                    "url": "http://127.0.0.1:8000/author/3f8f6af9-f4aa-4048-8a06-e76c592a955b",
-                    "host": "http://127.0.0.1:8000/",
+                    "url": "http://localhost:8000/api/author/3f8f6af9-f4aa-4048-8a06-e76c592a955b",
+                    "host": "http://localhost:8000/",
                     "displayName": "ginny",
                     "github": ""
                 },
@@ -488,8 +488,8 @@ Access to the comments in a post or add new comments
             {
                 "author": {
                     "id": "3f8f6af9-f4aa-4048-8a06-e76c592a955b",
-                    "url": "http://127.0.0.1:8000/author/3f8f6af9-f4aa-4048-8a06-e76c592a955b",
-                    "host": "http://127.0.0.1:8000/",
+                    "url": "http://localhost:8000/api/author/3f8f6af9-f4aa-4048-8a06-e76c592a955b",
+                    "host": "http://localhost:8000/",
                     "displayName": "ginny",
                     "github": ""
                 },
@@ -522,8 +522,8 @@ Access to the comments in a post or add new comments
             {
                 "author": {
                     "id": "3f8f6af9-f4aa-4048-8a06-e76c592a955b",
-                    "url": "http://127.0.0.1:8000/author/3f8f6af9-f4aa-4048-8a06-e76c592a955b",
-                    "host": "http://127.0.0.1:8000/",
+                    "url": "http://localhost:8000/api/author/3f8f6af9-f4aa-4048-8a06-e76c592a955b",
+                    "host": "http://localhost:8000/",
                     "displayName": "ginny",
                     "github": ""
                 },
@@ -565,8 +565,8 @@ Access to the comments in a post or add new comments
         "comment":{
             "author": {
                 "id": "baecbb94-3dd7-4ad2-8297-81dbf6c89574",
-                "url": "http://example.com/author/baecbb94-3dd7-4ad2-8297-81dbf6c89574",
-                "host": "http://example.com",
+                "url": "http://localhost:8000/api/author/baecbb94-3dd7-4ad2-8297-81dbf6c89574",
+                "host": "http://localhost:8000",
                 "displayName": "Hello World",
                 "github": ""
             },
@@ -583,13 +583,13 @@ Access to the comments in a post or add new comments
 Friends of the author with id={author_id} (GET)  
 Ask if anyone in the list is a friend of {author_id} (POST)
 * **URL**  
-`/author/{author_id}/friends/`
+`/api/author/{author_id}/friends/`
 * **Method**
   
   `GET` |  `POST`
   
 *  **URL Params**  
-`format="json" or "api"`   
+`format="json" or "api"`     
 `author_id` 
 
    **Required**  
@@ -620,8 +620,8 @@ Ask if anyone in the list is a friend of {author_id} (POST)
 	    "query":"friends",
 	    "author":"baecbb94-3dd7-4ad2-8297-81dbf6c89574",
 	    "authors": [
-            "http://127.0.0.1:8000/author/506c567d-b6f2-4cd4-b7ce-7f3f18d7b0ee",
-            "http://127.0.0.1:8000/author/cc822799-216b-4a84-838f-20d5942a534a"
+            "http://localhost:8000/api/author/506c567d-b6f2-4cd4-b7ce-7f3f18d7b0ee",
+            "http://localhost:8000/api/author/cc822799-216b-4a84-838f-20d5942a534a"
   	    ]
     }
     ```  
@@ -629,7 +629,7 @@ Ask if anyone in the list is a friend of {author_id} (POST)
 ----
 
 * **URL**  
-`/author/{author_id}/friends/{author_id2}/`
+`/api/author/{author_id}/friends/{author_id2}/`
 * **Note**  
 Ask if {author_id} and {author_id2} are friends  
 * **Method**  
@@ -666,16 +666,16 @@ Ask if {author_id} and {author_id2} are friends
 {
     "query":"getPost",
     "postid":"44778723-df63-45a0-b12d-ca8f658f5331",
-    "url":"http://127.0.0.1:8000/posts/44778723-df63-45a0-b12d-ca8f658f5331",
+    "url":"http://localhost:8000/api/posts/44778723-df63-45a0-b12d-ca8f658f5331",
     "author": {
         "id": "3f8f6af9-f4aa-4048-8a06-e76c592a955b",
-        "url": "http://127.0.0.1:8000/author/3f8f6af9-f4aa-4048-8a06-e76c592a955b",
-        "host": "http://127.0.0.1:8000/",
+        "url": "http://localhost:8000/api/author/3f8f6af9-f4aa-4048-8a06-e76c592a955b",
+        "host": "http://localhost:8000",
         "displayName": "ginny",
         "github": ""
     },
     "friends": [
-        "http://127.0.0.1:8000/author/23668414-8f9e-40c7-a2a0-ae4bf1025390"
+        "http://localhost:8000/api/author/23668414-8f9e-40c7-a2a0-ae4bf1025390"
     ]
 }  
 ```  
@@ -685,7 +685,7 @@ Ask if {author_id} and {author_id2} are friends
 * **Note**  
 Make a friend request  
 * **URL**  
-`/friendrequest/`
+`/api/friendrequest/`
 * **Method**  
   `POST` 
    
@@ -715,15 +715,15 @@ Make a friend request
         "query": "",
         "author": {
             "id": "506c567d-b6f2-4cd4-b7ce-7f3f18d7b0ee",
-            "url": "http://127.0.0.1:8000/api/author/506c567d-b6f2-4cd4-b7ce-7f3f18d7b0ee",
-            "host": "http://127.0.0.1:8000",
+            "url": "http://localhost:8000/api/author/506c567d-b6f2-4cd4-b7ce-7f3f18d7b0ee",
+            "host": "http://localhost:8000",
             "displayName": "author1",
             "github": "github.com/author1"
         },
         "friend": {
             "id": "44778723-df63-45a0-b12d-ca8f658f5331",
-            "url": "http://127.0.0.1:8000/api/author/44778723-df63-45a0-b12d-ca8f658f5331",
-            "host": "http://127.0.0.1:8000",
+            "url": "http://localhost:8000/api/author/44778723-df63-45a0-b12d-ca8f658f5331",
+            "host": "http://localhost:8000",
             "displayName": "author2",
             "github": "github.com/author2"
         }
@@ -751,7 +751,7 @@ Make a friend request
 * **Note**  
 Enables viewing of an author's profile by author_id  
 * **URL**  
-`/author/{author_id}/`
+`/api/author/{author_id}/`
 * **Method**
   
   `GET`| `PUT` | `PATCH` | `DELETE`  
@@ -787,7 +787,7 @@ Enables viewing of an author's profile by author_id
         "id": "789980ed-be74-428c-be99-cfb2f6358831",
         "host": "example.com",
         "displayName": "admin",
-        "url": "example.comauthor/789980ed-be74-428c-be99-cfb2f6358831",
+        "url": "http://localhost:8000/api/author/789980ed-be74-428c-be99-cfb2f6358831",
         "friends": [],
         "github": "",
         "firstName": "admin",
