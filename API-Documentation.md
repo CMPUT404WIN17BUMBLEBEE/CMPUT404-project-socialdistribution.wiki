@@ -43,7 +43,7 @@ License: [Apache](https://www.apache.org/licenses/LICENSE-2.0
             "url": [url],
             "host": [url],
             "displayName": [string],
-            "github": [url]
+            "github": [string]
         },
         "categories": [list of strings],
         "id": [uuid],
@@ -103,7 +103,7 @@ License: [Apache](https://www.apache.org/licenses/LICENSE-2.0
                     "url": [url],
 	                "host": [url],
 	                "displayName": [string],
-	                "github": [url]
+	                "github": [string]
 	            },
 	            "categories": [list of strings],
 	            "count": [int],
@@ -116,7 +116,7 @@ License: [Apache](https://www.apache.org/licenses/LICENSE-2.0
                         "url": [url],
                         "host": [url],
                         "displayName": [string],
-                        "github": [url]
+                        "github": [string]
                     },
                     "content": [string],
                     "published": [datetime],
@@ -212,7 +212,7 @@ Display posts that are visible to the currently authenticated user
                     "url": [url],
 	                "host": [url],
 	                "displayName": [string],
-	                "github": [url]
+	                "github": [string]
 	            },
 	            "categories": [list of strings],
 	            "count": [int],
@@ -225,7 +225,7 @@ Display posts that are visible to the currently authenticated user
                         "url": [url],
                         "host": [url],
                         "displayName": [string],
-                        "github": [url]
+                        "github": [string]
                     },
                     "content": [string],
                     "published": [datetime],
@@ -318,7 +318,7 @@ Needed for FOAF calls (POST)
                 "url": [url],
                 "host": [url],
                 "displayName": [string],
-                "github": [url]
+                "github": [string]
             },
             "categories": "[]",
             "count": [int],
@@ -383,7 +383,7 @@ Needed for FOAF calls (POST)
             "url": [url],
             "host": [url],
             "displayName": [string],
-            "github": [url]
+            "github": [string]
         },
         "categories": [list of strings],
         "count": [int],
@@ -396,7 +396,7 @@ Needed for FOAF calls (POST)
                 "url": [url],
                 "host": [url],
                 "displayName": [string],
-                "github": [url]
+                "github": [string]
             },
             "content": [string],
             "published": [datetime],
@@ -472,7 +472,7 @@ Needed for FOAF calls (POST)
                     "url": [url],
                     "host": [url],
                     "displayName": [string],
-                    "github": [url]
+                    "github": [string]
                 },
                 "categories": [list of strings],
                 "id": [uuid],
@@ -518,7 +518,7 @@ Needed for FOAF calls (POST)
             "url": [url],
             "host": [url],
             "displayName": [string],
-            "github": [url]
+            "github": [string]
         },
         "friends": [list of urls]
     }
@@ -615,28 +615,42 @@ Access to the comments in a post or add new comments
 
 * **Data Params**  
     ```
-    
+    {
+	    "query": [string],
+	    "post":[url],
+	    "comment":{
+	        "author":{
+                "id":[uuid],
+		        "host":[url],
+		        "displayName":[string],
+                "url":[url],
+		        "github": [string]
+	        },
+        "comment":[string],
+        "contentType":[text/markdown, text/plain, application/base64, image/png;base64, image/jpeg;base64],
+        "published":[datetime],
+        "guid":[uuid]
+	    }
+    }
     ```
     ***Example***
     ```
     {
-        "query": "comments",
-        "count": 1,
-        "size": 50,
-        "comments": [
-            {
-                "author": {
-                    "id": "3f8f6af9-f4aa-4048-8a06-e76c592a955b",
-                    "url": "http://localhost:8000/api/author/3f8f6af9-f4aa-4048-8a06-e76c592a955b",
-                    "host": "http://localhost:8000/",
-                    "displayName": "ginny",
-                    "github": ""
-                },
-                "content": "comment",
-                "published": "2017-03-25T18:02:25.879875Z",
-                "id": "69cbd057-b37a-40b0-b2ff-4ef1d1dd3533"
-            }
-        ]
+	    "query": "addComment",
+	    "post":"http://whereitcamefrom.com/posts/zzzzz",
+	    "comment":{
+	        "author":{
+                "id":"http://localhost:8000/author/1d698d25ff008f7538453c120f581471",
+		        "host":"http://localhost:8000/",
+		        "displayName":"Greg Johnson",
+                "url":"http://localhost:8000/author/1d698d25ff008f7538453c120f581471",
+		        "github": "http://github.com/gjohnson"
+	        },
+        "comment":"Sick Olde English",
+        "contentType":"text/markdown",
+        "published":"2015-03-09T13:07:04+00:00",
+        "guid":"de305d54-75b4-431b-adb2-eb6b9e546013"
+	    }
     }
     ```
 
@@ -761,7 +775,7 @@ Ask if {author_id} and {author_id2} are friends
             "url": [url],
             "host": [url],
             "displayName": [string],
-            "github": [url]
+            "github": [string]
         },
         "friends": [list of url]
     }
@@ -803,14 +817,14 @@ Make a friend request
             "url": [url],
             "host": [url],
             "displayName": [string],
-            "github": [url]
+            "github": [string]
         },
         "friend": {
             "id": [uuid],
             "url": [url],
             "host": [url],
             "displayName": [string],
-            "github": [url]
+            "github": [string]
         }
     }
     ```
