@@ -704,7 +704,7 @@ Make a friend request
         },
         "friend": {
             "id": "baecbb94-3dd7-4ad2-8297-81dbf6c89574",
-            "host": "http://example.com",
+            "host": "http://127.0.0.1:8000",
             "displayName": "Hello World",
             "url": "http://example.com/author/baecbb94-3dd7-4ad2-8297-81dbf6c89574"
         }
@@ -719,10 +719,11 @@ Enables viewing of an author's profile by author_id
 `/author/{author_id}/`
 * **Method**
   
-  `GET` 
+  `GET`| `PUT` | `PATCH` | `DELETE` | `OPTIONS`
   
 *  **URL Params:**
-`author_id` 
+`author_id`  
+`format=[api, json]` 
 
    **Required:**
 `author_id` 
@@ -748,23 +749,15 @@ Enables viewing of an author's profile by author_id
     ***Example:***  
     ```
     {
-        "id": "ebf0d11b-8b80-448b-8325-11179476a091",
-        "host": "https://secret-crag-38714.herokuapp.com/",
-        "displayName": "harry",
-        "url": "https://secret-crag-38714.herokuapp.com/author/ebf0d11b-8b80-448b-8325-11179476a091",
-        "friends": [
-            {
-                "id": "7f4843ce-8f2e-4bab-9398-616134e574c1",
-                "url": "https://secret-crag-38714.herokuapp.com/author/7f4843ce-8f2e-4bab-9398-616134e574c1",
-                "host": "https://secret-crag-38714.herokuapp.com/",
-                "displayName": "ron",
-                "github": ""
-            }
-        ],
+        "id": "789980ed-be74-428c-be99-cfb2f6358831",
+        "host": "example.com",
+        "displayName": "admin",
+        "url": "example.comauthor/789980ed-be74-428c-be99-cfb2f6358831",
+        "friends": [],
         "github": "",
-        "firstName": "",
-        "lastName": "",
-        "email": "",
+        "firstName": "admin",
+        "lastName": "admin",
+        "email": "admin@ualberta.ca",
         "bio": ""
-    },
+    }
     ```  
