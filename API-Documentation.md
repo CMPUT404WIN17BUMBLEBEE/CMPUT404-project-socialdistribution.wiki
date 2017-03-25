@@ -24,55 +24,16 @@ License: [Apache](https://www.apache.org/licenses/LICENSE-2.0
 `/posts/`
 * **Method**
   
-  `GET` |  `POST`
+  `GET` 
   
-*  **URL Params**  
-`format="json" or "api"`
+*  **URL Params:**
+    None
 
-* **Data Params**  
-    ```
-    {
-        "title": [string],
-        "source": [url],
-        "origin": [url],
-        "description": [string],
-        "contentType": [string],
-        "content": [string],
-        "author": {
-            "url": [url],
-            "host": [url],
-            "displayName": [string],
-            "github": [url]
-        },
-        "categories": [list],
-        "published": [datetime],
-        "visibility": [string],
-        "visibileTo": [list],
-        "unlisted": [boolean]
-    }
-    ```
-    ***Example***
-    ```
-    {
-        "title": "HI",
-        "source": "http:\\thebuzz.com",
-        "origin": "http:\\thebuzz.com",
-        "description": "description",
-        "contentType": "text/markdown",
-        "content": "content",
-        "author": {
-            "url": "http:\\thebuzz.com\shuming",
-            "host": "http:\\thebuzz.com\shuming",
-            "displayName": "shuming",
-            "github": "http:\\github.com\shuming2"
-        },
-        "categories": "",
-        "published": null,
-        "visibility": null,
-        "visibileTo": "",
-        "unlisted": false
-    }
-    ```
+   **Required:**
+    None 
+
+* **Data Params:**
+    None
 
 * **Success Response:**
   
@@ -81,12 +42,55 @@ License: [Apache](https://www.apache.org/licenses/LICENSE-2.0
     ```
     {  
         "query": [string],  
-        "count": [alphanumeric],
-        "size": [alphanumeric],  
-        "posts": []  
+        "count": [int],
+        "size": [int],  
+        "posts": [
+            {
+                "title": [string],
+                "source": [url],
+                "origin": [url],
+                "description": [string],
+                "contentType": [text/markdown, 
+                                text/plain, 
+                                application/base64, 
+                                image/png;base64, 
+                                image/jpeg;base64]
+                "content": [string],
+                "author": {
+                    "id": [uuid],
+                    "url": [url],
+	                "host": [url],
+	                "displayName": [string],
+	                "github": [url]
+	            },
+	            "categories": [list of strings],
+	            "count": [int],
+	            "size": [int],
+	            "next": [url],
+	            "comments": [
+                    {
+                    "author": {
+                        "id": [uuid],
+                        "url": [url],
+                        "host": [url],
+                        "displayName": [string],
+                        "github": [url]
+                    },
+                    "content": [string],
+                    "date_created": [datetime],
+                    "id": [uuid]
+                    }
+                ],
+	            "published": [datetime],
+	            "id": [uuid],
+	            "visibility": [PUBLIC, FOAF, FRIENDS, PRIVATE, SERVERONLY]
+	            "visibleTo": [list of urls],
+	            "unlisted": [boolean]
+	        }
+        ]  
     }
     ```  
-  ***Example:***  
+    ***Example:***  
     ```
     {
         "query": "posts",
@@ -103,23 +107,36 @@ License: [Apache](https://www.apache.org/licenses/LICENSE-2.0
                 "author": {
                     "id": "a87919c1-7ab7-4f7c-a98d-dc5b3fe377d9",
                     "url": "http://127.0.0.1:8000/author/a87919c1-7ab7-4f7c-a98d-dc5b3fe377d9",
-	            "host": "http://127.0.0.1:8000/",
-	            "displayName": "ron",
-	            "github": ""
-	        },
-	        "categories": "[]",
-	        "count": 0,
-	        "size": 5,
-	        "next": "http://127.0.0.1:8000/posts/44778723-df63-45a0-b12d-ca8f658f5331/comments",
-	        "comments": [],
-	        "published": "2017-03-24T02:26:07.844436Z",
-	        "id": "44778723-df63-45a0-b12d-ca8f658f5331",
-	        "visibility": "PUBLIC",
-	        "visibleTo": "[]",
-	        "unlisted": false
-	    }
-	]
-}
+	                "host": "http://127.0.0.1:8000/",
+	                "displayName": "ron",
+	                "github": ""
+	            },
+	            "categories": "[]",
+	            "count": 0,
+	            "size": 5,
+	            "next": "http://127.0.0.1:8000/posts/44778723-df63-45a0-b12d-ca8f658f5331/comments",
+	            "comments": [
+                        {
+                            "author": {
+                                "id": "3f8f6af9-f4aa-4048-8a06-e76c592a955b",
+                                "url": "http://127.0.0.1:8000/author/3f8f6af9-f4aa-4048-8a06-e76c592a955b",
+                                "host": "http://127.0.0.1:8000/",
+                                "displayName": "ginny",
+                                "github": ""
+                            },
+                            "content": "comment",
+                            "date_created": "2017-03-25T18:02:25.879875Z",
+                            "id": "69cbd057-b37a-40b0-b2ff-4ef1d1dd3533"
+                        }
+                    ],
+	            "published": "2017-03-24T02:26:07.844436Z",
+	            "id": "44778723-df63-45a0-b12d-ca8f658f5331",
+	            "visibility": "PUBLIC",
+	            "visibleTo": "[]",
+	            "unlisted": false
+            }
+        ]
+    }
     ```  
 
 **Display visible posts to user**
@@ -133,7 +150,7 @@ Display posts that are visible to the currently authenticated user
   `GET` 
   
 *  **URL Params:**
-`format="json" or "api"` 
+    None
 
    **Required:**
     None 
