@@ -301,8 +301,7 @@ Needed for FOAF calls (POST)
   `GET`   
 *  **URL Params**  
     `post_id`   
-    `page: [int]`  
-    `size: [int]`   
+  
    **Required**  
     `post_id`
 
