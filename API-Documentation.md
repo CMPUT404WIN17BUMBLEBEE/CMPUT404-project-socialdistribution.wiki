@@ -605,54 +605,27 @@ Access to the comments in a post or add new comments
     **Content:**  
     ```
     {
-        "query": [string],
-        "post":[url],
-        "comment":{
-            "author": {
-                "id": [uuid],
-                "url": [url],
-                "host": [url],
-                "displayName": [string],
-                "github": [string]
-            },
-            "comment":[string],
-            "published":[datetime],
-            "id":[uuid]
-        }
+	    "query": [string],
+        "success":[boolean],
+        "message":[string]
     }
     ```  
     ***Example:***  
     ```
+    ```
     {
-        "query": "addComment",
-        "post":"http://whereitcamefrom.com/posts/zzzzz",
-        "comment":{
-            "author": {
-                "id": "baecbb94-3dd7-4ad2-8297-81dbf6c89574",
-                "url": "http://localhost:8000/api/author/baecbb94-3dd7-4ad2-8297-81dbf6c89574",
-                "host": "http://localhost:8000",
-                "displayName": "user1",
-                "github": "user1"
-            },
-            "comment":"Sick Olde English",
-            "published":"2015-03-09T13:07:04+00:00",
-            "id":"de305d54-75b4-431b-adb2-eb6b9e546013"
-        }
+	    "query": "addComment",
+        "success":true,
+        "message":"Comment Added"
     }
+    ```
     ```  
 
 * **Failure Response:**
   
   * **Code:** 403 <br />
     **Content:**  
-    ```
-    {
-	    "query": [string],
-        "success":[boolean],
-        "message":[string]
-    }
-    ```
-    ***Example***
+    
     ```
     {
 	    "query": "addComment",
