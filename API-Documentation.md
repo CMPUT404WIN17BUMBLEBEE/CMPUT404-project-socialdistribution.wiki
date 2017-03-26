@@ -583,7 +583,7 @@ Access to the comments in a post or add new comments
         ]
     }
     ```  
-  ***Example:***  
+    ***Example:***  
     ```
     {
         "query": "comments",
@@ -794,23 +794,23 @@ Ask if {author_id} and {author_id2} are friends
     }
     ```  
     ***Example:***  
-```
-{
-    "query":"getPost",
-    "postid":"44778723-df63-45a0-b12d-ca8f658f5331",
-    "url":"http://localhost:8000/api/posts/44778723-df63-45a0-b12d-ca8f658f5331",
-    "author": {
-        "id": "3f8f6af9-f4aa-4048-8a06-e76c592a955b",
-        "url": "http://localhost:8000/api/author/3f8f6af9-f4aa-4048-8a06-e76c592a955b",
-        "host": "http://localhost:8000",
-        "displayName": "ginny",
-        "github": "http://github.com/ginny"
-    },
-    "friends": [
-        "http://localhost:8000/api/author/23668414-8f9e-40c7-a2a0-ae4bf1025390"
-    ]
-}  
-```  
+    ```
+    {
+        "query":"getPost",
+        "postid":"44778723-df63-45a0-b12d-ca8f658f5331",
+        "url":"http://localhost:8000/api/posts/44778723-df63-45a0-b12d-ca8f658f5331",
+        "author": {
+            "id": "3f8f6af9-f4aa-4048-8a06-e76c592a955b",
+            "url": "http://localhost:8000/api/author/3f8f6af9-f4aa-4048-8a06-e76c592a955b",
+            "host": "http://localhost:8000",
+            "displayName": "ginny",
+            "github": "http://github.com/ginny"
+        },
+        "friends": [
+            "http://localhost:8000/api/author/23668414-8f9e-40c7-a2a0-ae4bf1025390"
+        ]
+    }  
+    ```  
 
 **Friend Request**
 ----
