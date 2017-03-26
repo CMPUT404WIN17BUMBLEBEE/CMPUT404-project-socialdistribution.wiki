@@ -834,14 +834,12 @@ Make a friend request
             "url": [url],
             "host": [url],
             "displayName": [string],
-            "github": [string]
         },
         "friend": {
             "id": [uuid],
             "url": [url],
             "host": [url],
             "displayName": [string],
-            "github": [string]
         }
     }
     ```
@@ -854,14 +852,12 @@ Make a friend request
             "url": "http://localhost:8000/api/author/506c567d-b6f2-4cd4-b7ce-7f3f18d7b0ee",
             "host": "http://localhost:8000",
             "displayName": "author1",
-            "github": "author1"
         },
         "friend": {
             "id": "44778723-df63-45a0-b12d-ca8f658f5331",
             "url": "http://localhost:8000/api/author/44778723-df63-45a0-b12d-ca8f658f5331",
             "host": "http://localhost:8000",
             "displayName": "author2",
-            "github": "author2"
         }
     }
     ```
