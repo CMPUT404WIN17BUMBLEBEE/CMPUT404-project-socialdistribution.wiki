@@ -177,7 +177,7 @@ Display posts that are visible to the currently authenticated user
 `/api/author/posts/`
 * **Method**
   
-  `GET` | `HEAD`
+  `GET`
   
 *  **URL Params:**
     None
@@ -298,9 +298,11 @@ Needed for FOAF calls (POST)
 * **URL**  
 `/api/posts/{post_id}/`
 * **Method**
-  `GET` | `POST` | `PUT` | `PATCH`
+  `GET` | `POST`  
 *  **URL Params**  
-    `post_id`  
+    `post_id`   
+    `page: [int]`  
+    `size: [int]`   
    **Required**  
     `post_id`
 
@@ -553,7 +555,9 @@ Access to the comments in a post or add new comments
   `GET`
   
 *  **URL Params**  
-    `post_id`   
+    `post_id`  
+    `page: [int]`  
+    `size: [int]`    
    **Required**  
     `post_id` 
 
@@ -768,12 +772,11 @@ Ask if {author_id} and {author_id2} are friends
 * **Method**  
   `POST`  
 *  **URL Params**  
-`format="json" or "api"`   
-`author_id`  
-`author_id2`   
+    `author_id`  
+    `author_id2`   
    **Required**  
     `author_id`  
-`author_id2` 
+    `author_id2`  
 
 * **Success Response:**
   
