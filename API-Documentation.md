@@ -13,7 +13,7 @@ License: [Apache](https://www.apache.org/licenses/LICENSE-2.0
 [Display a specific post](https://github.com/CMPUT404WIN17BUMBLEBEE/CMPUT404-project-socialdistribution/wiki/API-Documentation#display-a-specific-post)  
 [Comment of a post](https://github.com/CMPUT404WIN17BUMBLEBEE/CMPUT404-project-socialdistribution/wiki/API-Documentation#comment-of-a-post)  
 [Friends of a friend](https://github.com/CMPUT404WIN17BUMBLEBEE/CMPUT404-project-socialdistribution/wiki/API-Documentation#foaf)  
-[Check FOAF](https://github.com/CMPUT404WIN17BUMBLEBEE/CMPUT404-project-socialdistribution/wiki/API-Documentation#check-foaf)  
+[Check if two authors are friends](https://github.com/CMPUT404WIN17BUMBLEBEE/CMPUT404-project-socialdistribution/wiki/API-Documentation#check-foaf)  
 [Friend Request](https://github.com/CMPUT404WIN17BUMBLEBEE/CMPUT404-project-socialdistribution/wiki/API-Documentation#friend-request)  
 [Profile](https://github.com/CMPUT404WIN17BUMBLEBEE/CMPUT404-project-socialdistribution/wiki/API-Documentation#profile)  
 
@@ -677,7 +677,7 @@ Ask if anyone in the list is a friend of {author_id} (POST)
   	    ]
     }
     ```  
-**Check FOAF**
+**Check Friends**
 ----
 
 * **URL**  
