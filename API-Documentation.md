@@ -67,7 +67,7 @@ License: [Apache](https://www.apache.org/licenses/LICENSE-2.0
             "url": "http://localhost:8000/api/author/9de17f29c12e8f97bcbbd34cc908f1baba40658e",
             "host": "http://localhost:8000",
             "displayName": "Lara Croft",
-            "github": "http://github.com/laracroft"
+            "github": "laracroft"
         },
         "categories": ["web"],
         "id": "de305d54-75b4-431b-adb2-eb6b9e546013",
@@ -152,7 +152,7 @@ License: [Apache](https://www.apache.org/licenses/LICENSE-2.0
                     "url": "http://example.comauthor/48115b8a-da8c-4dd4-90dc-acad67d84e98",
                     "host": "http://example.com",
                     "displayName": "Michael",
-                    "github": "http://github.com/michael"
+                    "github": "michael"
                 },
                 "categories": "[]",
                 "count": 0,
@@ -261,7 +261,7 @@ Display posts that are visible to the currently authenticated user
                     "url": "http://localhost:8000/api/author/a87919c1-7ab7-4f7c-a98d-dc5b3fe377d9",
 	                "host": "http://localhost:8000/",
 	                "displayName": "ron",
-	                "github": "http://github.com/ron"
+	                "github": "ron"
 	            },
 	            "categories": "[]",
 	            "count": 0,
@@ -274,7 +274,7 @@ Display posts that are visible to the currently authenticated user
                                 "url": "http://localhost:8000/api/author/3f8f6af9-f4aa-4048-8a06-e76c592a955b",
                                 "host": "http://localhost:8000/",
                                 "displayName": "ginny",
-                                "github": "http://github.com/ginny"
+                                "github": "ginny"
                             },
                             "content": "comment",
                             "published": "2017-03-25T18:02:25.879875Z",
@@ -368,7 +368,7 @@ Needed for FOAF calls (POST)
             "url": "http://localhost:8000/api/author/a87919c1-7ab7-4f7c-a98d-dc5b3fe377d9",
             "host": "http://localhost:8000",
             "displayName": "ron",
-            "github": "http://github.com/ron"
+            "github": "ron"
         },
         "categories": "[]",
         "count": 1,
@@ -381,7 +381,7 @@ Needed for FOAF calls (POST)
                     "url": "http://localhost:8000/api/author/3f8f6af9-f4aa-4048-8a06-e76c592a955b",
                     "host": "http://localhost:8000/",
                     "displayName": "ginny",
-                    "github": "http://github.com/ginny"
+                    "github": "ginny"
                 },
                 "content": "comment",
                 "published": "2017-03-25T18:02:25.879875Z",
@@ -438,7 +438,7 @@ Needed for FOAF calls (POST)
                     "url": "http://localhost:8000/api/author/48115b8a-da8c-4dd4-90dc-acad67d84e98",
                     "host": "http://localhost:8000",
                     "displayName": "user1",
-                    "github": "http://github.com/user1"
+                    "github": "user1"
                 },
                 "categories": ["tutorial"]
                 "id": "de305d54-75b4-431b-adb2-eb6b9e546013",
@@ -477,7 +477,7 @@ Needed for FOAF calls (POST)
             "url": "http://127.0.0.1:8000/author/3f8f6af9-f4aa-4048-8a06-e76c592a955b",
             "host": "http://127.0.0.1:8000/",
             "displayName": "ginny",
-            "github": "http://github.com/ginny"
+            "github": "ginny"
         },
         "friends": [
             "http://127.0.0.1:8000/author/23668414-8f9e-40c7-a2a0-ae4bf1025390"
@@ -519,7 +519,7 @@ Access to the comments in a post or add new comments
                     "url": "http://localhost:8000/api/author/3f8f6af9-f4aa-4048-8a06-e76c592a955b",
                     "host": "http://localhost:8000/",
                     "displayName": "ginny",
-                    "github": "http://github.com/ginny"
+                    "github": "ginny"
                 },
                 "content": "comment",
                 "published": "2017-03-25T18:02:25.879875Z",
@@ -541,7 +541,7 @@ Access to the comments in a post or add new comments
                     "url": "http://localhost:8000/api/author/3f8f6af9-f4aa-4048-8a06-e76c592a955b",
                     "host": "http://localhost:8000/",
                     "displayName": "ginny",
-                    "github": "http://github.com/ginny"
+                    "github": "ginny"
                 },
                 "content": "comment",
                 "published": "2017-03-25T18:02:25.879875Z",
@@ -589,7 +589,7 @@ Access to the comments in a post or add new comments
 		        "host":"http://localhost:8000/",
 		        "displayName":"Greg Johnson",
                 "url":"http://localhost:8000/author/1d698d25ff008f7538453c120f581471",
-		        "github": "http://github.com/gjohnson"
+		        "github": "gjohnson"
 	        },
         "comment":"Sick Olde English",
         "contentType":"text/markdown",
@@ -632,7 +632,7 @@ Access to the comments in a post or add new comments
                 "url": "http://localhost:8000/api/author/baecbb94-3dd7-4ad2-8297-81dbf6c89574",
                 "host": "http://localhost:8000",
                 "displayName": "user1",
-                "github": "http://github.com/user1"
+                "github": "user1"
             },
             "comment":"Sick Olde English",
             "published":"2015-03-09T13:07:04+00:00",
@@ -748,7 +748,7 @@ Ask if {author_id} and {author_id2} are friends
             "url": "http://localhost:8000/api/author/3f8f6af9-f4aa-4048-8a06-e76c592a955b",
             "host": "http://localhost:8000",
             "displayName": "ginny",
-            "github": "http://github.com/ginny"
+            "github": "ginny"
         },
         "friends": [
             "http://localhost:8000/api/author/23668414-8f9e-40c7-a2a0-ae4bf1025390"
@@ -794,14 +794,14 @@ Make a friend request
             "url": "http://localhost:8000/api/author/506c567d-b6f2-4cd4-b7ce-7f3f18d7b0ee",
             "host": "http://localhost:8000",
             "displayName": "author1",
-            "github": "http://github.com/author1"
+            "github": "author1"
         },
         "friend": {
             "id": "44778723-df63-45a0-b12d-ca8f658f5331",
             "url": "http://localhost:8000/api/author/44778723-df63-45a0-b12d-ca8f658f5331",
             "host": "http://localhost:8000",
             "displayName": "author2",
-            "github": "http://github.com/author2"
+            "github": "author2"
         }
     }
     ```
@@ -832,12 +832,11 @@ Enables viewing of an author's profile by author_id
   
   `GET`| `PUT` | `PATCH` | `DELETE`  
   
-*  **URL Params:**
-`author_id`  
-`format=[api, json]` 
-
-   **Required:**
-`author_id` 
+*  **URL Params**  
+    `author_id`  
+    `format=[api, json]`  
+   **Required**  
+    `author_id` 
 
 * **Success Response:**
   
@@ -865,7 +864,7 @@ Enables viewing of an author's profile by author_id
         "displayName": "admin",
         "url": "http://localhost:8000/api/author/789980ed-be74-428c-be99-cfb2f6358831",
         "friends": [],
-        "github": "http://github.com/admin",
+        "github": "admin",
         "firstName": "admin",
         "lastName": "admin",
         "email": "admin@ualberta.ca",
