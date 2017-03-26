@@ -335,16 +335,16 @@ Needed for FOAF calls (POST)
         "next": [url],
         "comments": [
             {
-            "author": {
-                "id": [uuid],
-                "url": [url],
-                "host": [url],
-                "displayName": [string],
-                "github": [string]
-            },
-            "content": [string],
-            "published": [datetime],
-            "id": [uuid]
+                "author": {
+                    "id": [uuid],
+                    "url": [url],
+                    "host": [url],
+                    "displayName": [string],
+                    "github": [string]
+                },
+                "content": [string],
+                "published": [datetime],
+                "id": [uuid]
             }
         ],
         "published": [datetime],
@@ -402,29 +402,28 @@ Needed for FOAF calls (POST)
    **Required**  
     `post_id`  
 * **Data Params**  
-    * #### POST  
-        ```    
-            {
-                "title": [string],
-                "source": [string],
-                "origin": [string],
-                "description": [string],
-                "contentType": [text/markdown, text/plain, application/base64, image/png;base64, image/jpeg;base64],
-                "content": [string],
-                "author": {
-                    "id": [uuid],
-                    "url": [url],
-                    "host": [url],
-                    "displayName": [string],
-                    "github": [string]
-                },
-                "categories": [list of strings],
+    ```    
+        {
+            "title": [string],
+            "source": [string],
+            "origin": [string],
+            "description": [string],                
+            "contentType": [text/markdown, text/plain, application/base64, image/png;base64, image/jpeg;base64],
+            "content": [string],
+            "author": {
                 "id": [uuid],
-                "visibility": [FRIENDS, PRIVATE, SERVERONLY, PUBLIC],
-                "visibleTo": [list of URIs],
-                "unlisted": [boolean]
-            }
-        ```
+                "url": [url],
+                "host": [url],                    
+                "displayName": [string],
+                "github": [string]
+            },
+            "categories": [list of strings],
+            "id": [uuid],
+            "visibility": [FRIENDS, PRIVATE, SERVERONLY, PUBLIC],
+            "visibleTo": [list of URIs],
+            "unlisted": [boolean]
+        }
+    ```
     * ##### Example
         ```    
             {
@@ -462,7 +461,7 @@ Needed for FOAF calls (POST)
             "url": [url],
             "host": [url],
             "displayName": [string],
-            "github": [url]
+            "github": [string]
         },
         "friends": [list of urls]
     }
@@ -478,7 +477,7 @@ Needed for FOAF calls (POST)
             "url": "http://127.0.0.1:8000/author/3f8f6af9-f4aa-4048-8a06-e76c592a955b",
             "host": "http://127.0.0.1:8000/",
             "displayName": "ginny",
-            "github": ""
+            "github": "http://github.com/ginny"
         },
         "friends": [
             "http://127.0.0.1:8000/author/23668414-8f9e-40c7-a2a0-ae4bf1025390"
