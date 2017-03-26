@@ -24,7 +24,7 @@ License: [Apache](https://www.apache.org/licenses/LICENSE-2.0
 `/api/posts/`
 * **Method**
   
-  `GET` | `POST` | `HEAD`
+  `GET`
   
 *  **URL Params:**
     None  
@@ -640,7 +640,7 @@ Access to the comments in a post or add new comments
 	    "post":"http://whereitcamefrom.com/posts/zzzzz",
 	    "comment":{
 	        "author":{
-                "id":"http://localhost:8000/author/1d698d25ff008f7538453c120f581471",
+                "id":"1d698d25ff008f7538453c120f581471",
 		        "host":"http://localhost:8000/",
 		        "displayName":"Greg Johnson",
                 "url":"http://localhost:8000/author/1d698d25ff008f7538453c120f581471",
@@ -676,7 +676,7 @@ Access to the comments in a post or add new comments
         }
     }
     ```  
-  ***Example:***  
+    ***Example:***  
     ```
     {
         "query": "addComment",
@@ -734,13 +734,6 @@ Ask if anyone in the list is a friend of {author_id} (POST)
    **Required**  
     `author_id` 
  
-
-* **Data Params**  
-    ```
-    ```
-    ***Example***
-    ```
-    ```
 * **Success Response:**
   * **Code:** 200 <br />
     **Content:**  
@@ -753,7 +746,7 @@ Ask if anyone in the list is a friend of {author_id} (POST)
   	    ]
     }
     ```  
-  ***Example:***  
+    ***Example:***  
     ```
     {
 	    "query":"friends",
