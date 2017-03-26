@@ -26,8 +26,9 @@ License: [Apache](https://www.apache.org/licenses/LICENSE-2.0
   
   `GET`
   
-*  **URL Params:**
-    None  
+*  **URL Params:**  
+    `page: [int]`  
+    `size: [int]`  
 
 * **Data Params:**
     ```
@@ -512,13 +513,13 @@ Needed for FOAF calls (POST)
     {
         "query":[string],
         "postid":[uuid],
-        "url":[url],
+        "url":[url]],
         "author": {
             "id": [uuid],
             "url": [url],
             "host": [url],
             "displayName": [string],
-            "github": [string]
+            "github": [url]
         },
         "friends": [list of urls]
     }
@@ -528,18 +529,18 @@ Needed for FOAF calls (POST)
     {  
         "query":"getPost",  
         "postid":"44778723-df63-45a0-b12d-ca8f658f5331",
-        "url":"http://localhost:8000/api/posts/44778723-df63-45a0-b12d-ca8f658f5331",
+        "url":"http://127.0.0.1:8000/posts/44778723-df63-45a0-b12d-ca8f658f5331",
         "author": {
             "id": "3f8f6af9-f4aa-4048-8a06-e76c592a955b",
-            "url": "http://localhost:8000/api/author/3f8f6af9-f4aa-4048-8a06-e76c592a955b",
-            "host": "http://localhost:8000/",
+            "url": "http://127.0.0.1:8000/author/3f8f6af9-f4aa-4048-8a06-e76c592a955b",
+            "host": "http://127.0.0.1:8000/",
             "displayName": "ginny",
-            "github": "http://github.com/ginny"
+            "github": ""
         },
         "friends": [
-            "http://localhost:8000/api/author/23668414-8f9e-40c7-a2a0-ae4bf1025390"
+            "http://127.0.0.1:8000/author/23668414-8f9e-40c7-a2a0-ae4bf1025390"
         ]
-    }  
+    }    
     ```  
 
 **Comment of a post**
