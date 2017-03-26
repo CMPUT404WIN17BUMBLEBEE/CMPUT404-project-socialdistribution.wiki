@@ -669,16 +669,67 @@ Ask if anyone in the list is a friend of {author_id} (POST)
 * **URL**  
 `/api/author/{author_id}/friends/`
 * **Method**
-  
-  `GET` |  `POST`
+  `GET`
   
 *  **URL Params**  
-`format="json" or "api"`     
-`author_id` 
+    `author_id` 
 
    **Required**  
     `author_id` 
  
+* **Success Response:**
+  * **Code:** 200 <br />
+    **Content:**  
+    ```
+    {
+	    "query":[string],
+	    "author":[uuid],
+	    "authors": [
+            [list of urls]
+  	    ]
+    }
+    ```  
+    ***Example:***  
+    ```
+    {
+	    "query":"friends",
+	    "author":"baecbb94-3dd7-4ad2-8297-81dbf6c89574",
+	    "authors": [
+            "http://localhost:8000/api/author/506c567d-b6f2-4cd4-b7ce-7f3f18d7b0ee",
+            "http://localhost:8000/api/author/cc822799-216b-4a84-838f-20d5942a534a"
+  	    ]
+    }
+    ```  
+* **Method**
+    `POST`
+  
+*  **URL Params**  
+    `author_id` 
+
+   **Required**  
+    `author_id` 
+
+* **Data Params**
+    ```
+    {
+        "query":[string],
+	    "author":[uuid],
+	    "authors": [
+	        [list of urls],
+  	    ]
+    }
+    ```
+    ***Example***
+    ```
+    {
+        "query":"friends",
+	    "author":"baecbb94-3dd7-4ad2-8297-81dbf6c89574",
+	    "authors": [
+	        "http://localhost:8000/api/author/de305d54-75b4-431b-adb2-eb6b9e546013",
+		    "http://localhost:8000/api/author/ae345d54-75b4-431b-adb2-fb6b9e547891",
+  	    ]
+    }
+    ```
 * **Success Response:**
   * **Code:** 200 <br />
     **Content:**  
