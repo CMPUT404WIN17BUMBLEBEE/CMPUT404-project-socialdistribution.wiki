@@ -718,8 +718,8 @@ Ask if anyone in the list is a friend of {author_id} (POST)
 	        [list of urls],
   	    ]
     }
-    ```
-    ***Example***
+    ```  
+    ***Example***  
     ```
     {
         "query":"friends",
@@ -768,11 +768,7 @@ Ask if {author_id} and {author_id2} are friends
    **Required**  
     `author_id`  
     `author_id2`  
-
-* **Success Response:**
-  
-  * **Code:** 200 <br />
-    **Content:**  
+* **Data Params**
     ```
     {
         "query":[string],
@@ -804,6 +800,95 @@ Ask if {author_id} and {author_id2} are friends
         "friends": [
             "http://localhost:8000/api/author/23668414-8f9e-40c7-a2a0-ae4bf1025390"
         ]
+    }  
+    ``` 
+* **Success Response:**
+  
+  * **Code:** 200 <br />
+    **Content:**  
+    ```
+    {
+        "title": [string],
+        "source": [string],
+        "origin": [string],
+        "description": [string],
+        "contentType": [text/markdown, 
+                    text/plain, 
+                    application/base64, 
+                    image/png;base64, 
+                    image/jpeg;base64]
+        "content": [string],
+        "author": {
+            "id": [uuid],
+            "url": [url],
+            "host": [url],
+            "displayName": [string],
+            "github": [string]
+        },
+        "categories": [list of strings],
+        "count": [int],
+        "size": [int],
+        "next": [url],
+        "comments": [
+            {
+                "author": {
+                    "id": [uuid],
+                    "url": [url],
+                    "host": [url],
+                    "displayName": [string],
+                    "github": [string]
+                },
+                "content": [string],
+                "published": [datetime],
+                "id": [uuid]
+            }
+        ],
+        "published": [datetime],
+        "id": [uuid],
+        "visibility": [PUBLIC, FOAF, FRIENDS, PRIVATE, SERVERONLY]
+        "visibleTo": [list of urls],
+        "unlisted": [boolean]
+    }
+    ```  
+    ***Example:***  
+    ```
+    {
+        "title": "Hello World",
+        "source": "1",
+        "origin": "1",
+        "description": "1",
+        "contentType": "text/plain",
+        "content": "Hello World",
+        "author": {
+            "id": "a87919c1-7ab7-4f7c-a98d-dc5b3fe377d9",
+            "url": "http://localhost:8000/api/author/a87919c1-7ab7-4f7c-a98d-dc5b3fe377d9",
+            "host": "http://localhost:8000",
+            "displayName": "ron",
+            "github": "ron"
+        },
+        "categories": "[]",
+        "count": 1,
+        "size": 5,
+        "next": "http://localhost:8000/api/posts/44778723-df63-45a0-b12d-ca8f658f5331/comments",
+        "comments": [
+            {
+                "author": {
+                    "id": "3f8f6af9-f4aa-4048-8a06-e76c592a955b",
+                    "url": "http://localhost:8000/api/author/3f8f6af9-f4aa-4048-8a06-e76c592a955b",
+                    "host": "http://localhost:8000/",
+                    "displayName": "ginny",
+                    "github": "ginny"
+                },
+                "content": "comment",
+                "published": "2017-03-25T18:02:25.879875Z",
+                "id": "69cbd057-b37a-40b0-b2ff-4ef1d1dd3533"
+            }
+        ],
+        "published": "2017-03-24T02:26:07.844436Z",
+        "id": "44778723-df63-45a0-b12d-ca8f658f5331",
+        "visibility": "PUBLIC",
+        "visibleTo": "[]",
+        "unlisted": false
     }  
     ```  
 
