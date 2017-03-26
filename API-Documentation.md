@@ -112,16 +112,16 @@ License: [Apache](https://www.apache.org/licenses/LICENSE-2.0
 	            "next": [url],
 	            "comments": [
                     {
-                    "author": {
-                        "id": [uuid],
-                        "url": [url],
-                        "host": [url],
-                        "displayName": [string],
-                        "github": [string]
-                    },
-                    "content": [string],
-                    "published": [datetime],
-                    "id": [uuid]
+                        "author": {
+                            "id": [uuid],
+                            "url": [url],
+                            "host": [url],
+                            "displayName": [string],
+                            "github": [string]
+                        },
+                        "content": [string],
+                        "published": [datetime],
+                        "id": [uuid]
                     }
                 ],
 	            "published": [datetime],
@@ -298,72 +298,13 @@ Needed for FOAF calls (POST)
 * **URL**  
 `/api/posts/{post_id}/`
 * **Method**
-  `GET` | `POST`  
+  `GET`   
 *  **URL Params**  
     `post_id`   
     `page: [int]`  
     `size: [int]`   
    **Required**  
     `post_id`
-
-* **Data Params**     
-    * #### PUT/PATCH
-        ```
-        {
-            "title": [string],
-            "source": [string],
-            "origin": [string],
-            "description": [string],
-            "contentType": [text/markdown, text/plain, application/base64, image/png;base64, image/jpeg;base64],
-            "content": [string],
-            "author": {
-                "id": [uuid],
-                "url": [url],
-                "host": [url],
-                "displayName": [string],
-                "github": [string]
-            },
-            "categories": "[]",
-            "count": [int],
-            "size": [int],
-            "next": [url],
-            "comments": [list],
-            "published": [datetime]",
-            "id": [uuid],
-            "visibility": [PUBLIC, FOAF, FRIENDS, PRIVATE, SERVERONLY],
-            "visibleTo": [list of urls],
-            "unlisted": [boolean]
-        }
-        ```
-    * ##### Example
-        ```
-        {
-            "title": "hi~~~",
-            "source": "I donno",
-            "origin": "I donno",
-            "description": "I donno",
-            "contentType": "text/plain",
-            "content": "hi hello blahblahblah",
-            "author": {
-                "id": "48115b8a-da8c-4dd4-90dc-acad67d84e98",
-                "url": "http://localhost:8000/api/author/48115b8a-da8c-4dd4-90dc-acad67d84e98",
-                "host": "http://localhost:8000",
-                "displayName": "Michael",
-                "github": "http://github.com/Michael"
-            },
-            "categories": "[]",
-            "count": 0,
-            "size": 5,
-            "next": "http://example.composts/0e857a49-5188-4d32-81b5-4a874caef760/comments",
-            "comments": [],
-            "published": "2017-03-25T21:36:29.822951Z",
-            "id": "0e857a49-5188-4d32-81b5-4a874caef760",
-            "visibility": "PUBLIC",
-            "visibleTo": "[]",
-            "unlisted": false
-        }
-        ```
-
 
 * **Success Response:**
   
