@@ -30,52 +30,6 @@ License: [Apache](https://www.apache.org/licenses/LICENSE-2.0
     `page: [int]`  
     `size: [int]`  
 
-* **Data Params:**
-    ```
-    {
-        "title": [string],
-        "source": [string],
-        "origin": [string],
-        "description": [string],
-        "contentType": [text/markdown, text/plain, application/base64, image/png;base64, image/jpeg;base64],
-        "content": [string],
-        "author": {
-            "id": [uuid],
-            "url": [url],
-            "host": [url],
-            "displayName": [string],
-            "github": [string]
-        },
-        "categories": [list of strings],
-        "id": [uuid],
-        "visibility": [FRIENDS, PRIVATE, SERVERONLY, PUBLIC],
-        "visibleTo": [list of URIs],
-        "unlisted": false
-    }
-    ```  
-    ***Example***  
-    ```
-    {
-        "title": "A post title about a post about web dev",
-        "source": "http://lastplaceigotthisfrom.com/post/yyyyy",
-        "origin": "http://whereitcamefrom.com/post/zzzzz",
-        "description": "Description blah blah",
-        "contentType": "text/plain",
-        "content": "here is the content blah blah",
-        "author": {
-            "id": "48115b8a-da8c-4dd4-90dc-acad67d84e98",
-            "url": "http://localhost:8000/api/author/9de17f29c12e8f97bcbbd34cc908f1baba40658e",
-            "host": "http://localhost:8000",
-            "displayName": "Lara Croft",
-            "github": "laracroft"
-        },
-        "categories": ["web"],
-        "id": "de305d54-75b4-431b-adb2-eb6b9e546013",
-        "visibility": "PUBLIC",
-        "visibleTo": "",
-        "unlisted": false
-    }
-    ```  
 * **Success Response:**
   
   * **Code:** 200 <br />
@@ -490,7 +444,7 @@ Needed for FOAF calls (POST)
 Access to the comments in a post or add new comments  
 * **URL**  
 `/api/posts/{post_id}/comments/`
-* **Method**  
+* **Method**
   `GET`
   
 *  **URL Params**  
@@ -549,7 +503,7 @@ Access to the comments in a post or add new comments
         ]
     }
     ```  
-* **Method**  
+* **Method**
     `POST`
   
 *  **URL Params**  
@@ -611,13 +565,11 @@ Access to the comments in a post or add new comments
     ```  
     ***Example:***  
     ```
-    ```
     {
 	    "query": "addComment",
         "success":true,
         "message":"Comment Added"
     }
-    ```
     ```  
 
 * **Failure Response:**
