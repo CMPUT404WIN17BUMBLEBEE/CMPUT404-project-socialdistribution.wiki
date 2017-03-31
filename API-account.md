@@ -1,14 +1,14 @@
 ## https://secret-crag-38714.herokuapp.com/api/ ##
-admin
+*Username* admin
 
-admin
+*Password* admin
 
 ## http://salty-plains-60914.herokuapp.com/ ##
-team7
+*Username* team7
 
-team7pw
+*Password* team7pw
 
 ## https://blooming-mountain-69467.herokuapp.com/service/ ##
-admin
+*Username* admin
 
-1234qwer
+*Password* 1234qwer
