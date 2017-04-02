@@ -115,6 +115,7 @@ License: [Apache](https://www.apache.org/licenses/LICENSE-2.0
 	            "visibility": [PUBLIC, FOAF, FRIENDS, PRIVATE, SERVERONLY]
 	            # list of author URIs who can read the PRIVATE message
                 "visibleTo": [list of urls],
+                # Use unlisted for image in timeline
 	            "unlisted": [boolean]
 	        }
         ]  
@@ -253,7 +254,8 @@ Display posts that are visible to the currently authenticated user
 	            "visibility": [PUBLIC, FOAF, FRIENDS, PRIVATE, SERVERONLY]
                 # list of author URIs who can read the PRIVATE message
 	            "visibleTo": [list of urls],
-	            "unlisted": [boolean]
+	            # Use unlisted for image in timeline
+                "unlisted": [boolean]
 	        }
         ]  
     }
@@ -390,6 +392,7 @@ Needed for FOAF calls (POST)
         "visibility": [PUBLIC, FOAF, FRIENDS, PRIVATE, SERVERONLY]
         # list of author URIs who can read the PRIVATE message
         "visibleTo": [list of urls],
+        # Use unlisted for image in timeline
         "unlisted": [boolean]
     }
     ```  
@@ -473,6 +476,7 @@ Needed for FOAF calls (POST)
             "visibility": [FRIENDS, PRIVATE, SERVERONLY, PUBLIC],
             # list of author URIs who can read the PRIVATE message
             "visibleTo": [list of URIs],
+            # Use unlisted for image in timeline
             "unlisted": [boolean]
         }
     ```
@@ -930,6 +934,7 @@ Ask if {author_id} and {author_id2} are friends
         "visibility": [PUBLIC, FOAF, FRIENDS, PRIVATE, SERVERONLY]
         # list of author URIs who can read the PRIVATE message
         "visibleTo": [list of urls],
+        # Use unlisted for image in timeline
         "unlisted": [boolean]
     }
     ```  
