@@ -10,7 +10,7 @@ When the user visits their stream, an AJAX function is called that makes a reque
 ### The Method
 _ajaxCheck.js_ - Uses jQuery to make a request to 127.0.0.1:8000/createGithubPosts. If it receives a response, it creates a button informing the user of new posts. It receives json information as a response that it uses to generate posts with HTML after the user clicks the button. It repeats the request every 5 minutes in order to keep the stream up to date. 
 The jQuery accepts status codes of either 200 OK or 204 No Content. It may receive 204 if there have been either no new Github activity, or Github has exceeded its hourly request limit of 60. (In that case, wait an hour)
-`$.ajax({
+` $.ajax({
     url: '/createGithubPosts',
     type: 'get', 
     dataType: 'json',
@@ -37,4 +37,4 @@ The jQuery accepts status codes of either 200 OK or 204 No Content. It may recei
 	}
 
 	}
-});`
+}); `
