@@ -93,3 +93,16 @@ _views.py -> post_detail(request, post_id)_ - If this function receives a DELETE
 	    else:
 	        post.delete()
 	        return HttpResponse(status = 204)
+
+## Retrieving comments on a post
+In order to post a comment on a post, it's important to see who has already left comments on it first. AJAX was used to get these comments without needing to travel to another page.
+
+### Overview
+
+### The Method
+
+## Posting a comment on a post
+
+### Overview
+
+### The Method
