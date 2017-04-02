@@ -659,6 +659,7 @@ Access to the comments in a post or add new comments
         "contentType":[text/markdown, text/plain, application/base64, image/png;base64, image/jpeg;base64],
         # ISO 8601 TIMESTAMP
         "published":[datetime],
+        # ID of the comment
         "guid":[uuid]
 	    }
     }
