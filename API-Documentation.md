@@ -71,9 +71,12 @@ License: [Apache](https://www.apache.org/licenses/LICENSE-2.0
                 "author": {
                     # ID of the author
                     "id": [uuid],
+                    # url of author info
                     "url": [url],
+                    # url of author's host
 	                "host": [url],
 	                "displayName": [string],
+                    # github url of author
 	                "github": [string]
 	            },
 	            "categories": [list of strings],
@@ -87,9 +90,12 @@ License: [Apache](https://www.apache.org/licenses/LICENSE-2.0
                         "author": {
                             # ID of the author
                             "id": [uuid],
+                            # url of author info
                             "url": [url],
+                            # url of author's host
                             "host": [url],
                             "displayName": [string],
+                            # github url of author
                             "github": [string]
                         },
                         # Actual content in the comment
@@ -197,9 +203,12 @@ Display posts that are visible to the currently authenticated user
                 "author": {
                     # ID of the author
                     "id": [uuid],
+                    # url of author info
                     "url": [url],
+                    # url of author's host
 	                "host": [url],
 	                "displayName": [string],
+                    # github url of author
 	                "github": [string]
 	            },
 	            "categories": [list of strings],
@@ -213,9 +222,12 @@ Display posts that are visible to the currently authenticated user
                     "author": {
                         # ID of the author
                         "id": [uuid],
+                        # url of author info
                         "url": [url],
+                        # url of author's host
                         "host": [url],
                         "displayName": [string],
+                        # github url of author
                         "github": [string]
                     },
                     # Actual content of the comment
@@ -254,7 +266,7 @@ Display posts that are visible to the currently authenticated user
                     "url": "http://localhost:8000/api/author/a87919c1-7ab7-4f7c-a98d-dc5b3fe377d9",
 	                "host": "http://localhost:8000/",
 	                "displayName": "ron",
-	                "github": "ron"
+	                "github": "http://github.com/ron"
 	            },
 	            "categories": "[]",
 	            "count": 0,
@@ -267,7 +279,7 @@ Display posts that are visible to the currently authenticated user
                                 "url": "http://localhost:8000/api/author/3f8f6af9-f4aa-4048-8a06-e76c592a955b",
                                 "host": "http://localhost:8000/",
                                 "displayName": "ginny",
-                                "github": "ginny"
+                                "github": "http://github.com/ginny"
                             },
                             "content": "comment",
                             "published": "2017-03-25T18:02:25.879875Z",
@@ -323,9 +335,12 @@ Needed for FOAF calls (POST)
         "author": {
             # ID of the author
             "id": [uuid],
+            # url of author info
             "url": [url],
+            # url of author's host
             "host": [url],
             "displayName": [string],
+            # github url of author
             "github": [string]
         },
         "categories": [list of strings],
@@ -339,9 +354,12 @@ Needed for FOAF calls (POST)
                 "author": {
                     # ID of the author
                     "id": [uuid],
+                    # url of author info
                     "url": [url],
+                    # url of author's host
                     "host": [url],
                     "displayName": [string],
+                    # github url of author
                     "github": [string]
                 },
                 # Actual content of the comment
@@ -424,9 +442,12 @@ Needed for FOAF calls (POST)
             "author": {
                 # ID of the author
                 "id": [uuid],
+                # url of author info
                 "url": [url],
+                # url of author's host
                 "host": [url],                    
                 "displayName": [string],
+                # github url of author
                 "github": [string]
             },
             "categories": [list of strings],
@@ -469,13 +490,16 @@ Needed for FOAF calls (POST)
         # Type of query
         "query":[string],
         "postid":[uuid],
-        "url":[url]],
+        "url":[url],
         "author": {
             # ID of the author
             "id": [uuid],
+            # url of author info
             "url": [url],
+            # url of author's host
             "host": [url],
             "displayName": [string],
+            # github url of author
             "github": [string]
         },
         "friends": [list of urls]
@@ -540,9 +564,12 @@ Access to the comments in a post or add new comments
                 "author": {
                     # ID of the author
                     "id": [uuid],
+                    # url of author info
                     "url": [url],
+                    # url of author's host
                     "host": [url],
                     "displayName": [string],
+                    # github url of author
                     "github": [string]
                 },
                 # Actual content of the comment
@@ -594,9 +621,12 @@ Access to the comments in a post or add new comments
 	        "author":{
                 # ID of the author
                 "id":[uuid],
+                # url of author's host
 		        "host":[url],
 		        "displayName":[string],
+                # url of author info
                 "url":[url],
+                # github url of author
 		        "github": [string]
 	        },
         "comment":[string],
@@ -782,9 +812,12 @@ Ask if {author_id} and {author_id2} are friends
         "author": {
             # ID of the author
             "id": [uuid],
+            # url of author info
             "url": [url],
+            # url of author's host
             "host": [url],
             "displayName": [string],
+            # github url of author
             "github": [string]
         },
         "friends": [list of url]
@@ -833,9 +866,12 @@ Ask if {author_id} and {author_id2} are friends
         "author": {
             # ID of the author
             "id": [uuid],
+            # url of author info
             "url": [url],
+            # url of author's host
             "host": [url],
             "displayName": [string],
+            # github url of author
             "github": [string]
         },
         "categories": [list of strings],
@@ -849,7 +885,9 @@ Ask if {author_id} and {author_id2} are friends
                 "author": {
                     # ID of the author
                     "id": [uuid],
+                    # url of author info
                     "url": [url],
+                    # url of author's host
                     "host": [url],
                     "displayName": [string],
                     "github": [string]
@@ -928,14 +966,18 @@ Make a friend request
         "author": {
             # ID of the author
             "id": [uuid],
+            # url of author info
             "url": [url],
+            # url of author's host
             "host": [url],
             "displayName": [string],
         },
         "friend": {
             # ID of the friend
             "id": [uuid],
+            # url of friend's info
             "url": [url],
+            # url of friend's host
             "host": [url],
             "displayName": [string],
         }
@@ -1000,10 +1042,13 @@ Enables viewing of an author's profile by author_id
     {
         # ID of the author
         "id": [uuid],
+        # url of author's host
         "host": [url],
         "displayName": [string],
+        # url of author info
         "url": [url],
         "friends": [],
+        # github url of author
         "github": [string],
         "firstName": [string],
         "lastName": [string],
