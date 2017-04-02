@@ -79,7 +79,9 @@ License: [Apache](https://www.apache.org/licenses/LICENSE-2.0
                     # github url of author
 	                "github": [string]
 	            },
+                # categories this post fits into
 	            "categories": [list of strings],
+                # Number of comments in this post
 	            "count": [int],
                 # Page size
 	            "size": [int],
@@ -175,6 +177,7 @@ Display posts that are visible to the currently authenticated user
     {  
         # Type of query
         "query": [string],  
+        # Number of posts
         "count": [int],
         # Page size
         "size": [int],  
@@ -211,7 +214,9 @@ Display posts that are visible to the currently authenticated user
                     # github url of author
 	                "github": [string]
 	            },
-	            "categories": [list of strings],
+	            # categories this post fits into
+                "categories": [list of strings],
+                # Number of comments in this post
 	            "count": [int],
                 # Page size
 	            "size": [int],
@@ -343,7 +348,9 @@ Needed for FOAF calls (POST)
             # github url of author
             "github": [string]
         },
+        # categories this post fits into
         "categories": [list of strings],
+        # Number of comments in this post
         "count": [int],
         # Page size
         "size": [int],
@@ -450,6 +457,7 @@ Needed for FOAF calls (POST)
                 # github url of author
                 "github": [string]
             },
+            # categories this post fits into
             "categories": [list of strings],
             # ID of the post
             "id": [uuid],
@@ -552,6 +560,7 @@ Access to the comments in a post or add new comments
     {
         # Type of query
         "query": [string],
+        # Number of comments in this post
         "count": [int],
         # Page size
         "size": [int],
@@ -874,7 +883,9 @@ Ask if {author_id} and {author_id2} are friends
             # github url of author
             "github": [string]
         },
+        # categories this post fits into
         "categories": [list of strings],
+        # Number of comments in this post
         "count": [int],
         # Page size
         "size": [int],
