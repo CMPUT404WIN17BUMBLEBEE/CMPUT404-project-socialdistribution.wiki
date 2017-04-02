@@ -6,7 +6,7 @@ License: [Apache](https://www.apache.org/licenses/LICENSE-2.0
 )
 
 
-# BasePath:  */api*
+### BasePath:  */api*
 # Navigation  
 [Display all posts](https://github.com/CMPUT404WIN17BUMBLEBEE/CMPUT404-project-socialdistribution/wiki/API-Documentation#display-all-posts)  
 [Display visible posts to user](https://github.com/CMPUT404WIN17BUMBLEBEE/CMPUT404-project-socialdistribution/wiki/API-Documentation#display-visible-posts-to-user)  
@@ -27,8 +27,12 @@ License: [Apache](https://www.apache.org/licenses/LICENSE-2.0
   `GET`
   
 *  **URL Params:**  
-    `page: [int]`  
-    `size: [int]`  
+    ```
+    # No. of page
+    page: [int] 
+    # Page size 
+    size: [int]
+    ```  
 
 * **Success Response:**
   
@@ -36,24 +40,36 @@ License: [Apache](https://www.apache.org/licenses/LICENSE-2.0
     **Content:**  
     ```
     {  
-        "query": [string],  
+        # Type of query
+        "query": [string],
+        # Number of posts  
         "count": [int],
-        "size": [int],  
+        # Page size
+        "size": [int], 
+        # url of next post 
         "next": [url],
+        # url of previous post 
         "previous": [url],
         "posts": [
             {
+                # Title of a post
                 "title": [string],
+                # Where did you get this post from
                 "source": [string],
+                # Url of the original post
                 "origin": [string],
+                # Brief description of your post
                 "description": [string],
+                # The content type of post
                 "contentType": [text/markdown, 
                                 text/plain, 
                                 application/base64, 
                                 image/png;base64, 
                                 image/jpeg;base64]
+                # Actual content in the post
                 "content": [string],
                 "author": {
+                    # ID of the author
                     "id": [uuid],
                     "url": [url],
 	                "host": [url],
@@ -62,24 +78,30 @@ License: [Apache](https://www.apache.org/licenses/LICENSE-2.0
 	            },
 	            "categories": [list of strings],
 	            "count": [int],
+                # Page size
 	            "size": [int],
+                # url of next post
 	            "next": [url],
 	            "comments": [
                     {
                         "author": {
+                            # ID of the author
                             "id": [uuid],
                             "url": [url],
                             "host": [url],
                             "displayName": [string],
                             "github": [string]
                         },
+                        # Actual content in the comment
                         "content": [string],
                         "published": [datetime],
+                        # ID of the comment
                         "id": [uuid]
                     }
                 ],
 	            "published": [datetime],
-	            "id": [uuid],
+	            # ID of the post
+                "id": [uuid],
 	            "visibility": [PUBLIC, FOAF, FRIENDS, PRIVATE, SERVERONLY]
 	            "visibleTo": [list of urls],
 	            "unlisted": [boolean]
@@ -145,24 +167,35 @@ Display posts that are visible to the currently authenticated user
     **Content:**  
     ```
     {  
+        # Type of query
         "query": [string],  
         "count": [int],
+        # Page size
         "size": [int],  
+        # url of next post
         "next": [url],
+        # url of previous post
         "previous": [url],
         "posts": [
             {
+                # Title of a post
                 "title": [string],
+                # Where did you get this post from
                 "source": [string],
+                # Url of the original post
                 "origin": [string],
+                # Brief description of your post
                 "description": [string],
+                # The content type of post
                 "contentType": [text/markdown, 
                                 text/plain, 
                                 application/base64, 
                                 image/png;base64, 
                                 image/jpeg;base64]
+                # Actual content of the post
                 "content": [string],
                 "author": {
+                    # ID of the author
                     "id": [uuid],
                     "url": [url],
 	                "host": [url],
@@ -171,24 +204,30 @@ Display posts that are visible to the currently authenticated user
 	            },
 	            "categories": [list of strings],
 	            "count": [int],
+                # Page size
 	            "size": [int],
+                # url of next post
 	            "next": [url],
 	            "comments": [
                     {
                     "author": {
+                        # ID of the author
                         "id": [uuid],
                         "url": [url],
                         "host": [url],
                         "displayName": [string],
                         "github": [string]
                     },
+                    # Actual content of the comment
                     "content": [string],
                     "published": [datetime],
+                    # ID of the comment
                     "id": [uuid]
                     }
                 ],
 	            "published": [datetime],
-	            "id": [uuid],
+	            # ID of the post
+                "id": [uuid],
 	            "visibility": [PUBLIC, FOAF, FRIENDS, PRIVATE, SERVERONLY]
 	            "visibleTo": [list of urls],
 	            "unlisted": [boolean]
@@ -265,17 +304,24 @@ Needed for FOAF calls (POST)
     **Content:**  
     ```
     {
+        # Title of a post
         "title": [string],
+        # Where did you get this post from
         "source": [string],
+        # Url of the original post
         "origin": [string],
+        # Brief description of your post
         "description": [string],
+        # The content type of post
         "contentType": [text/markdown, 
                         text/plain, 
                         application/base64, 
                         image/png;base64, 
                         image/jpeg;base64]
+        # Actual content of the post
         "content": [string],
         "author": {
+            # ID of the author
             "id": [uuid],
             "url": [url],
             "host": [url],
@@ -284,23 +330,29 @@ Needed for FOAF calls (POST)
         },
         "categories": [list of strings],
         "count": [int],
+        # Page size
         "size": [int],
+        # url of next post
         "next": [url],
         "comments": [
             {
                 "author": {
+                    # ID of the author
                     "id": [uuid],
                     "url": [url],
                     "host": [url],
                     "displayName": [string],
                     "github": [string]
                 },
+                # Actual content of the comment
                 "content": [string],
                 "published": [datetime],
+                # ID of the comment
                 "id": [uuid]
             }
         ],
         "published": [datetime],
+        # ID of the post
         "id": [uuid],
         "visibility": [PUBLIC, FOAF, FRIENDS, PRIVATE, SERVERONLY]
         "visibleTo": [list of urls],
@@ -357,13 +409,20 @@ Needed for FOAF calls (POST)
 * **Data Params**  
     ```    
         {
+            # Title of a post
             "title": [string],
+            # Where did you get this post from
             "source": [string],
+            # Url of the original post
             "origin": [string],
-            "description": [string],                
+            # Brief description of your post
+            "description": [string],
+            # The content type of post                
             "contentType": [text/markdown, text/plain, application/base64, image/png;base64, image/jpeg;base64],
+            # Actual content of the post
             "content": [string],
             "author": {
+                # ID of the author
                 "id": [uuid],
                 "url": [url],
                 "host": [url],                    
@@ -371,6 +430,7 @@ Needed for FOAF calls (POST)
                 "github": [string]
             },
             "categories": [list of strings],
+            # ID of the post
             "id": [uuid],
             "visibility": [FRIENDS, PRIVATE, SERVERONLY, PUBLIC],
             "visibleTo": [list of URIs],
@@ -406,10 +466,12 @@ Needed for FOAF calls (POST)
     **Content:**  
     ```
     {
+        # Type of query
         "query":[string],
         "postid":[uuid],
         "url":[url]],
         "author": {
+            # ID of the author
             "id": [uuid],
             "url": [url],
             "host": [url],
@@ -448,9 +510,13 @@ Access to the comments in a post or add new comments
   `GET`
   
 *  **URL Params**  
-    `post_id`  
-    `page: [int]`  
-    `size: [int]`    
+    ```
+    post_id
+    # No. of page
+    page: [int]
+    # Page size 
+    size: [int]
+    ```    
    **Required**  
     `post_id` 
 
@@ -460,23 +526,30 @@ Access to the comments in a post or add new comments
     **Content:**  
     ```
     {
+        # Type of query
         "query": [string],
         "count": [int],
+        # Page size
         "size": [int],
+        # url of next post
         "next": [url],
+        # url of previous post
         "previous": [url],
         "comments": [
             {
                 "author": {
-                    "id": "3f8f6af9-f4aa-4048-8a06-e76c592a955b",
-                    "url": "http://localhost:8000/api/author/3f8f6af9-f4aa-4048-8a06-e76c592a955b",
-                    "host": "http://localhost:8000/",
-                    "displayName": "ginny",
-                    "github": "ginny"
+                    # ID of the author
+                    "id": [uuid],
+                    "url": [url],
+                    "host": [url],
+                    "displayName": [string],
+                    "github": [string]
                 },
-                "content": "comment",
-                "published": "2017-03-25T18:02:25.879875Z",
-                "id": "69cbd057-b37a-40b0-b2ff-4ef1d1dd3533"
+                # Actual content of the comment
+                "content": [string],
+                "published": [datetime],
+                # ID of the comment
+                "id": [uuid]
             }
         ]
     }
@@ -514,10 +587,12 @@ Access to the comments in a post or add new comments
 * **Data Params**  
     ```
     {
-	    "query": [string],
+	    # Type of query
+        "query": [string],
 	    "post":[url],
 	    "comment":{
 	        "author":{
+                # ID of the author
                 "id":[uuid],
 		        "host":[url],
 		        "displayName":[string],
@@ -525,6 +600,7 @@ Access to the comments in a post or add new comments
 		        "github": [string]
 	        },
         "comment":[string],
+        # The content type of post
         "contentType":[text/markdown, text/plain, application/base64, image/png;base64, image/jpeg;base64],
         "published":[datetime],
         "guid":[uuid]
@@ -558,7 +634,8 @@ Access to the comments in a post or add new comments
     **Content:**  
     ```
     {
-	    "query": [string],
+	    # Type of query
+        "query": [string],
         "success":[boolean],
         "message":[string]
     }
@@ -606,7 +683,8 @@ Ask if anyone in the list is a friend of {author_id} (POST)
     **Content:**  
     ```
     {
-	    "query":[string],
+	    # Type of query
+        "query":[string],
 	    "author":[uuid],
 	    "authors": [
             [list of urls]
@@ -636,6 +714,7 @@ Ask if anyone in the list is a friend of {author_id} (POST)
 * **Data Params**
     ```
     {
+        # Type of query
         "query":[string],
 	    "author":[uuid],
 	    "authors": [
@@ -659,7 +738,8 @@ Ask if anyone in the list is a friend of {author_id} (POST)
     **Content:**  
     ```
     {
-	    "query":[string],
+	    # Type of query
+        "query":[string],
 	    "author":[uuid],
 	    "authors": [
             [list of urls]
@@ -695,10 +775,12 @@ Ask if {author_id} and {author_id2} are friends
 * **Data Params**
     ```
     {
+        # Type of query
         "query":[string],
         "postid":[uuid],
         "url":[url],
         "author": {
+            # ID of the author
             "id": [uuid],
             "url": [url],
             "host": [url],
@@ -732,17 +814,24 @@ Ask if {author_id} and {author_id2} are friends
     **Content:**  
     ```
     {
+        # Title of a post
         "title": [string],
+        # Where did you get this post from
         "source": [string],
+        # Url of the original post
         "origin": [string],
+        # Brief description of your post
         "description": [string],
+        # The content type of post
         "contentType": [text/markdown, 
                     text/plain, 
                     application/base64, 
                     image/png;base64, 
                     image/jpeg;base64]
+        # Actual content of the post
         "content": [string],
         "author": {
+            # ID of the author
             "id": [uuid],
             "url": [url],
             "host": [url],
@@ -751,23 +840,29 @@ Ask if {author_id} and {author_id2} are friends
         },
         "categories": [list of strings],
         "count": [int],
+        # Page size
         "size": [int],
+        # url of next post
         "next": [url],
         "comments": [
             {
                 "author": {
+                    # ID of the author
                     "id": [uuid],
                     "url": [url],
                     "host": [url],
                     "displayName": [string],
                     "github": [string]
                 },
+                # Actual content of the comment
                 "content": [string],
                 "published": [datetime],
+                # ID of the comment
                 "id": [uuid]
             }
         ],
         "published": [datetime],
+        # ID of the post
         "id": [uuid],
         "visibility": [PUBLIC, FOAF, FRIENDS, PRIVATE, SERVERONLY]
         "visibleTo": [list of urls],
@@ -828,14 +923,17 @@ Make a friend request
 * **Data Params**  
     ```
     {
+        # Type of query
         "query": [string],
         "author": {
+            # ID of the author
             "id": [uuid],
             "url": [url],
             "host": [url],
             "displayName": [string],
         },
         "friend": {
+            # ID of the friend
             "id": [uuid],
             "url": [url],
             "host": [url],
@@ -900,6 +998,7 @@ Enables viewing of an author's profile by author_id
     **Content:**  
     ```
     {
+        # ID of the author
         "id": [uuid],
         "host": [url],
         "displayName": [string],
