@@ -32,3 +32,5 @@ The jQuery accepts 200-level status codes of either 200 OK or 204 No Content. It
 	setTimeout(function(){checkGithub()}, interval);
 	}
 `
+
+_views.py ->createGithubPosts(request)_ - write more stuff here
