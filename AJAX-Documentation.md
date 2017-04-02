@@ -56,5 +56,40 @@ If there are no posts to send (ie. The most recent Github Activity post in the d
 AJAX was used to allow the user to delete a post without needing to refresh the page.
 
 ### Overview
+When the user clicks the delete button and clicks "yes" on the corresponding alert message, an AJAX DELETE request is sent to the page corresponding to the posts's id. With a response of a status code of 204 No Content, the deletion was successful and the post can be removed from the web page without refreshing.
 
 ### The Method
+_ajaxCheck.js_ -Upon receiving user input to delete the post, an AJAX DELETE request is sent to the URI corresponding to the post's id. If the deletion is successful and no content is returned, the post is removed from the page.
+
+    $.ajax({
+        url: pID,
+        type: 'delete', 
+        dataType: 'json',
+        statusCode: {
+	    204: function(data) { //success!
+	    	$(bigparent).fadeOut();
+		},
+
+	    500: function(data) {
+	         console.log("Deleting a post -- something went wrong");
+	    },
+
+	    404: function(data) {
+	         alert("Post not found");
+	    },
+
+	    }
+       }); 
+    }
+
+_views.py -> post_detail(request, post_id)_ - If this function receives a DELETE request, then it checks to see if the post exists using the post_id. If it does not, it returns a status code of 404. If it does, it deletes the post from the database and returns a status code of 204 No Content.
+
+    if request.method == 'DELETE':
+
+	    post = Post.objects.get(id = post_id)
+
+	    if post == {} or post == {u'detail': u'Not found.'}:
+	        return HttpResponse(status = 404)
+	    else:
+	        post.delete()
+	        return HttpResponse(status = 204)
