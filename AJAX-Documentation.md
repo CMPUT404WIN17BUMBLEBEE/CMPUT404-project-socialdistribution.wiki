@@ -12,11 +12,11 @@ _ajaxCheck.js_ - Uses jQuery to make a request to 127.0.0.1:8000/createGithubPos
 The jQuery accepts 200-level status codes of either 200 OK or 204 No Content. It may receive 204 if there have been either no new Github activity, or Github has exceeded its hourly request limit of 60. (In that case, wait an hour)
 
 `
- $.ajax({
-    url: '/createGithubPosts',
-    type: 'get', 
-    dataType: 'json',
-    statusCode: {
+ $.ajax({  
+    url: '/createGithubPosts',  
+    type: 'get',   
+    dataType: 'json',  
+    statusCode: {  
 	200: function(data) {
 	receivedData = receivedData.concat(data);
 	if($("#incomingButton").length===0){ //checks if it has a button as a child
