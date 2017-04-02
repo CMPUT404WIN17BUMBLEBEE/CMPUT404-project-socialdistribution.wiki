@@ -19,7 +19,6 @@ The jQuery accepts 200-level status codes of either 200 OK or 204 No Content. It
     statusCode: {
 	200: function(data) {
 	receivedData = receivedData.concat(data);
-	
 	if($("#incomingButton").length===0){ //checks if it has a button as a child
 		createButton();
 	}
