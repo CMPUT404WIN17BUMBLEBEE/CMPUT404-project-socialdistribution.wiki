@@ -17,19 +17,35 @@ The jQuery accepts 200-level status codes of either 200 OK or 204 No Content. It
         type: 'get',   
         dataType: 'json',  
         statusCode: {  
+
 	    200: function(data) {
 	    receivedData = receivedData.concat(data);
 	    if($("#incomingButton").length===0){ //checks if it has a button as a child
 	   	    createButton();
 	    }
 	    setTimeout(function(){checkGithub()}, interval);
-        },
+            },
+
 	    204: function(data) {
 	    setTimeout(function(){checkGithub()}, interval);
 	    } 
-            500: function(data) {
+   
+     500: function(data) {
 	    setTimeout(function(){checkGithub()}, interval);
 	    }
 
 
-_views.py ->createGithubPosts(request)_ - write more stuff here
+_views.py ->createGithubPosts(request)_ - When a logged in user sends a request to 127.0.0.1:8000/createGithubPosts, this method is called. First, it makes a list of the user and their friends who have Githubs. It next performs a query for each of these users to find their most recent Github post in the database. This is so the function will discard Github activity older than the most recent post in the database.  
+createGithubPosts then sends a request to Github's api for find user activity: `https://api.github.com/users/**github**/events` If the responses contain a message about exceeding the hourly rate limit, the function will return a status code of 204 No Content.  
+
+    while(index<len(fgithubs)):
+            resp = requests.get("https://api.github.com/users/" + fgithubs[index] + "/events") #gets newest to oldest events
+	
+	    jdata.append(resp.json())
+	    if('documentation_url' in jdata[index]): #limit has been exceeded, wait 1 hour
+	        print "Wait an hour -- Github request limit exceeded"
+	        return HttpResponse(status=204)
+	    index += 1
+
+Otherwise, the responses are parsed for useful information to put in a post such as email, repo, commit message, user avatar, and event type. A post is then created in the database for the corresponding users, with visibility specified for friends only.  
+If there are no posts to send (ie. The most recent Github Activity post in the database is the user's most recent Github activity), then a status code of 204 No Content is sent as a response. Otherwise, the posts are converted into json and sent as a response to the AJAX request.
