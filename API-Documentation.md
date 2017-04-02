@@ -524,6 +524,7 @@ Needed for FOAF calls (POST)
             # github url of author
             "github": [string]
         },
+        # Friends of the author
         "friends": [list of urls]
     }
     ```  
@@ -845,6 +846,7 @@ Ask if {author_id} and {author_id2} are friends
             # github url of author
             "github": [string]
         },
+        # Friends of the author
         "friends": [list of url]
     }
     ```  
@@ -1078,7 +1080,8 @@ Enables viewing of an author's profile by author_id
         "displayName": [string],
         # url of author info
         "url": [url],
-        "friends": [],
+        # Friends of the author
+        "friends": [list of urls],
         # github url of author
         "github": [string],
         "firstName": [string],
