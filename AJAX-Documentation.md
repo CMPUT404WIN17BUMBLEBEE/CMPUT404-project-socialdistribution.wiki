@@ -49,3 +49,5 @@ createGithubPosts then sends a request to Github's api for find user activity: `
 
 Otherwise, the responses are parsed for useful information to put in a post such as email, repo, commit message, user avatar, and event type. A post is then created in the database for the corresponding users, with visibility specified for friends only.  
 If there are no posts to send (ie. The most recent Github Activity post in the database is the user's most recent Github activity), then a status code of 204 No Content is sent as a response. Otherwise, the posts are converted into json and sent as a response to the AJAX request.
+
+    return HttpResponse(json.dumps(jtmp),content_type = "application/json")
