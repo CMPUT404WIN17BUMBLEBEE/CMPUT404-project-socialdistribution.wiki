@@ -102,16 +102,19 @@ License: [Apache](https://www.apache.org/licenses/LICENSE-2.0
                         },
                         # Actual content in the comment
                         "content": [string],
+                        # ISO 8601 TIMESTAMP
                         "published": [datetime],
                         # ID of the comment
                         "id": [uuid]
                     }
                 ],
-	            "published": [datetime],
+	            # ISO 8601 TIMESTAMP
+                "published": [datetime],
 	            # ID of the post
                 "id": [uuid],
 	            "visibility": [PUBLIC, FOAF, FRIENDS, PRIVATE, SERVERONLY]
-	            "visibleTo": [list of urls],
+	            # list of author URIs who can read the PRIVATE message
+                "visibleTo": [list of urls],
 	            "unlisted": [boolean]
 	        }
         ]  
@@ -237,15 +240,18 @@ Display posts that are visible to the currently authenticated user
                     },
                     # Actual content of the comment
                     "content": [string],
+                    # ISO 8601 TIMESTAMP
                     "published": [datetime],
                     # ID of the comment
                     "id": [uuid]
                     }
                 ],
-	            "published": [datetime],
+	            # ISO 8601 TIMESTAMP
+                "published": [datetime],
 	            # ID of the post
                 "id": [uuid],
 	            "visibility": [PUBLIC, FOAF, FRIENDS, PRIVATE, SERVERONLY]
+                # list of author URIs who can read the PRIVATE message
 	            "visibleTo": [list of urls],
 	            "unlisted": [boolean]
 	        }
@@ -371,15 +377,18 @@ Needed for FOAF calls (POST)
                 },
                 # Actual content of the comment
                 "content": [string],
+                # ISO 8601 TIMESTAMP
                 "published": [datetime],
                 # ID of the comment
                 "id": [uuid]
             }
         ],
+        # ISO 8601 TIMESTAMP
         "published": [datetime],
         # ID of the post
         "id": [uuid],
         "visibility": [PUBLIC, FOAF, FRIENDS, PRIVATE, SERVERONLY]
+        # list of author URIs who can read the PRIVATE message
         "visibleTo": [list of urls],
         "unlisted": [boolean]
     }
@@ -462,6 +471,7 @@ Needed for FOAF calls (POST)
             # ID of the post
             "id": [uuid],
             "visibility": [FRIENDS, PRIVATE, SERVERONLY, PUBLIC],
+            # list of author URIs who can read the PRIVATE message
             "visibleTo": [list of URIs],
             "unlisted": [boolean]
         }
@@ -583,6 +593,7 @@ Access to the comments in a post or add new comments
                 },
                 # Actual content of the comment
                 "content": [string],
+                # ISO 8601 TIMESTAMP
                 "published": [datetime],
                 # ID of the comment
                 "id": [uuid]
@@ -641,6 +652,7 @@ Access to the comments in a post or add new comments
         "comment":[string],
         # The content type of post
         "contentType":[text/markdown, text/plain, application/base64, image/png;base64, image/jpeg;base64],
+        # ISO 8601 TIMESTAMP
         "published":[datetime],
         "guid":[uuid]
 	    }
@@ -905,15 +917,18 @@ Ask if {author_id} and {author_id2} are friends
                 },
                 # Actual content of the comment
                 "content": [string],
+                # ISO 8601 TIMESTAMP
                 "published": [datetime],
                 # ID of the comment
                 "id": [uuid]
             }
         ],
+        # ISO 8601 TIMESTAMP
         "published": [datetime],
         # ID of the post
         "id": [uuid],
         "visibility": [PUBLIC, FOAF, FRIENDS, PRIVATE, SERVERONLY]
+        # list of author URIs who can read the PRIVATE message
         "visibleTo": [list of urls],
         "unlisted": [boolean]
     }
