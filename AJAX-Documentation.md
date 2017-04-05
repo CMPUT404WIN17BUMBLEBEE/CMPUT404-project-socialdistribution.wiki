@@ -125,6 +125,26 @@ _ajaxCheck.js_ -After the user has clicked on the Comment button,Jquery is used 
 
 _views.py -> post_action(request, post_id)_ -If this function receives a GET request, it first checks if the provided post_id exists. If it does not, it responds with a status code of 404 Not Found. Otherwise, it continues by checking if the currently logged in user is authorized to view the post. If the user is not authorized, then it responds with a status code of 403 Unauthorized. If the user is authorized, then the post and its comments are returned as a JSON object.
 
+    if request.method == 'GET':
+
+	        post = get_Post(post_id)
+	        #Check that we did find a post, if not raise a 404
+	        if post == {} or post == {u'detail': u'Not found.'}:
+		    return HttpResponse(status=404)
+
+	        if is_authorized_to_read_post(request.user.profile, post):
+		    post['published'] = json.dumps(dateutil.parser.parse(post['published'] ).strftime('%B %d, %Y, %I:%M %p'))		
+		
+		    for comment in post['comments']:
+		        comment['published'] = json.dumps(dateutil.parser.parse(comment['published'] ).strftime('%B %d, %Y, %I:%M %p'))
+			
+		
+		    return HttpResponse(json.dumps(post),content_type = "application/json")
+	        else:
+		    return HttpResponse(status=403)
+
+
+
 ## Posting a comment on a post
 
 ### Overview
