@@ -82,7 +82,7 @@ _ajaxCheck.js_ -Upon receiving user input to delete the post, an AJAX DELETE req
        }); 
     }
 
-_views.py -> post_detail(request, post_id)_ - If this function receives a DELETE request, then it checks to see if the post exists using the post_id. If it does not, it returns a status code of 404. If it does, it deletes the post from the database and returns a status code of 204 No Content.
+_views.py -> post_action(request, post_id)_ - If this function receives a DELETE request, then it checks to see if the post exists using the post_id. If it does not, it returns a status code of 404. If it does, it deletes the post from the database and returns a status code of 204 No Content.
 
     if request.method == 'DELETE':
 
@@ -98,8 +98,32 @@ _views.py -> post_detail(request, post_id)_ - If this function receives a DELETE
 In order to post a comment on a post, it's important to see who has already left comments on it first. AJAX was used to get these comments without needing to travel to another page.
 
 ### Overview
+When the user clicks on the Comment button on a post, an AJAX GET request is sent to a page corresponding to the post's ID. The response contains a JSON object of the post and the comments attached to it, if any.
 
 ### The Method
+_ajaxCheck.js_ -After the user has clicked on the Comment button,Jquery is used to send an AJAX GET request to _postID_/action, where postID is the post's ID. If the response is successful (status code 200), then replacePost() is called, which displays the post's complete contents (in case it was shortened), and displays the comments.
+
+    $.ajax({
+        url: pID + "/action",
+        type: 'get', 
+        dataType: 'json',
+        statusCode: {
+	    200: function(data) { //success!
+	    replacePost(bigparent,data);
+	    },
+
+	    500: function(data) {
+	    console.log("Fetching Post +  Comments -- something went wrong");
+	    },
+
+	    404: function(data) {
+	    alert("Post not found");
+	    },
+
+	    }
+      }); 
+
+_views.py -> post_action(request, post_id)_ -If this function receives a GET request, it first checks if the provided post_id exists. If it does not, it responds with a status code of 404 Not Found. Otherwise, it continues by checking if the currently logged in user is authorized to view the post. If the user is not authorized, then it responds with a status code of 403 Unauthorized. If the user is authorized, then the post and its comments are returned as a JSON object.
 
 ## Posting a comment on a post
 
