@@ -138,7 +138,10 @@ _views.py -> post_action(request, post_id)_ -If this function receives a GET req
 		    for comment in post['comments']:
 		        comment['published'] = json.dumps(dateutil.parser.parse(comment['published'] ).strftime('%B %d, %Y, %I:%M %p'))
 			
-		
+		        #remove quotations around comment and date
+		        comment['published'] = comment['published'][1:-1]
+		        comment['comment'] = comment['comment'][1:-1]
+		        post["currentId"] = str(request.user.profile.id);
 		    return HttpResponse(json.dumps(post),content_type = "application/json")
 	        else:
 		    return HttpResponse(status=403)
@@ -146,10 +149,40 @@ _views.py -> post_action(request, post_id)_ -If this function receives a GET req
 
 
 ## Posting a Comment on a Post
+Users can post comments on posts that other users can see.
 
 ### Overview
+After the comments have been retrieved and shown to the user, a textbox is used to take in user input for the comment. The comment is sent to /posts/_###_/add_comment.html, where ### is the post id, where a function is called that adds the comment to the database. It then sends a response based on whether or not the post could be found, and if the user was allowed to see it.
 
 ### The Method
+_ajaxCheck.js -> sendCommentToPost()_ - Takes the value in the textbox (only if it is not empty) and sends it in the body of a POST request using AJAX to /posts/_###_/add_comment.html, where ### is the post id. If the response has a status code of 200 OK, then the comment was successful and we can append the comment to the comment section of the post. If the status code is 404 NOT FOUND, then the post may have been deleted and the user is alerted to the post not being found. If the user was not permitted to see the post, then a status code of 403 UNAUTHORIZED is received and the user is alerted to their unauthorized status.
+
+    $.ajax({
+        url: pID + "/add_comment.html",//"/action",
+        type: 'post', 
+        contentType: 'application/json',
+        data: text,
+        statusCode: {
+	    200: function(data) { //success!
+	    appendComment(bigparent,data);
+	    },
+
+	    500: function(data) {
+	    console.log("Posting a comment -- something went wrong");
+	    },
+
+	    404: function(data) {
+	    alert("Post not found");
+	    },
+
+	    403: function(data) {
+	    alert("Unauthorized");
+	    },
+
+	    }
+      }); 
+
+_views.py -> add_comment(request, post_id)_ - This function first checks to see if the post that the user is trying to comment on exists. If it does not, the response is sent with a status code of 404 NOT FOUND. Otherwise, 
 
 ## Deleting a Comment
 
