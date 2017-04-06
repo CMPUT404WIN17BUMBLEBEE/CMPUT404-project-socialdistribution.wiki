@@ -145,7 +145,13 @@ _views.py -> post_action(request, post_id)_ -If this function receives a GET req
 
 
 
-## Posting a comment on a post
+## Posting a Comment on a Post
+
+### Overview
+
+### The Method
+
+## Deleting a Comment
 
 ### Overview
 
