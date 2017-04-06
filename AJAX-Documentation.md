@@ -210,7 +210,38 @@ _views.py -> add_comment(request, post_id)_ - This function first checks to see 
 			    return HttpResponse(status=500)
 
 ## Deleting a Comment
+A user may delete their own comments from a post.
 
 ### Overview
+Upon clicking the Delete button on their own comment, a user sends a DELETE request using JQuery and AJAX. After a successful response, the comment is removed from the comment section.
 
 ### The Method
+_ajaxCheck.js -> deleteComment(element)_ - This function finds the comment id of the comment that the user is trying to delete and sends a DELETE request to posts/_###_/delete_comment/, where ### is the comment id. A response of 204 NO CONTENT means that the comment was successfully removed and commentDisappear(celement) is called to remove the comment from the comment section. If the response status code is 404 NOT FOUND, the user is alerted to the fact that the post may have been deleted. 
+
+    function deleteComment(element){
+    //delete your own comment!
+
+    var celement = $(element).parent()[0];
+    var cID = celement.id;
+
+    $.ajax({
+        url:  cID + "/delete_comment/",
+        type: 'delete', 
+            dataType: 'json',
+        statusCode: {
+	    204: function(data) { //success!
+	    commentDisappear(celement);
+	    },
+
+	    500: function(data) {
+	    console.log("Posting a comment -- something went wrong");
+	    },
+
+	    404: function(data) {
+	    alert("Not found");
+	    },
+
+	    }
+       }); 
+    }
+
