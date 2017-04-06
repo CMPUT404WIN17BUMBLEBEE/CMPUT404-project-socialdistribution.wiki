@@ -155,7 +155,7 @@ Users can post comments on posts that other users can see.
 After the comments have been retrieved and shown to the user, a textbox is used to take in user input for the comment. The comment is sent to /posts/_###_/add_comment.html, where ### is the post id, where a function is called that adds the comment to the database. It then sends a response based on whether or not the post could be found, and if the user was allowed to see it.
 
 ### The Method
-_ajaxCheck.js -> sendCommentToPost()_ - Takes the value in the textbox (only if it is not empty) and sends it in the body of a POST request using AJAX to /posts/_###_/add_comment.html, where ### is the post id. If the response has a status code of 200 OK, then the comment was successful and we can append the comment to the comment section of the post. If the status code is 404 NOT FOUND, then the post may have been deleted and the user is alerted to the post not being found. If the user was not permitted to see the post, then a status code of 403 UNAUTHORIZED is received and the user is alerted to their unauthorized status.
+_ajaxCheck.js -> sendCommentToPost()_ - Takes the value in the textbox (only if it is not empty) and sends it in the body of a POST request using AJAX to /posts/_###_/add_comment.html, where ### is the post id. If the response has a status code of 201 CREATED, then the comment was successful and we can append the comment to the comment section of the post. If the status code is 404 NOT FOUND, then the post may have been deleted and the user is alerted to the post not being found. If the user was not permitted to see the post, then a status code of 403 UNAUTHORIZED is received and the user is alerted to their unauthorized status.
 
     $.ajax({
         url: pID + "/add_comment.html",//"/action",
@@ -163,7 +163,7 @@ _ajaxCheck.js -> sendCommentToPost()_ - Takes the value in the textbox (only if 
         contentType: 'application/json',
         data: text,
         statusCode: {
-	    200: function(data) { //success!
+	    201: function(data) { //success!
 	    appendComment(bigparent,data);
 	    },
 
@@ -182,7 +182,32 @@ _ajaxCheck.js -> sendCommentToPost()_ - Takes the value in the textbox (only if 
 	    }
       }); 
 
-_views.py -> add_comment(request, post_id)_ - This function first checks to see if the post that the user is trying to comment on exists. If it does not, the response is sent with a status code of 404 NOT FOUND. Otherwise, 
+_views.py -> add_comment(request, post_id)_ - This function first checks to see if the post that the user is trying to comment on exists. If it does not, the response is sent with a status code of 404 NOT FOUND. Otherwise, the comment is added to the database of whichever server hosted the post by using a POST request to its API. Then the response from this request is used to determine the status code of the response to the AJAX request. If the API POST request was successful, then the response code to the AJAX request is 201 CREATED. The new comment is returned along with the id of the user making the comment so the javascript can append the new comment to the comment section. If the user is unauthenticated, or may be trying to access a post they are not permitted to see, a response with a status code of 403 UNAUTHORIZED is returned. 
+
+    resp = requests.post(api_url, data=json.dumps(data), auth=(api_user.username, api_user.password), headers={'Content-Type':'application/json'})
+
+		    newpost = get_Post(post_id) #get the version with the new comment in it
+
+		    if newpost == {} or newpost == {u'detail': u'Not found.'}:
+			    return HttpResponse(status=404)
+
+		    newcomment = newpost["comments"][0]
+		    newcomment['published'] = json.dumps(dateutil.parser.parse(newcomment['published'] ).strftime('%B %d, %Y, %I:%M %p'))
+		    #remove quotations around comment and date
+		    newcomment['published'] = newcomment['published'][1:-1]
+		    newcomment['comment'] = newcomment['comment'][1:-1]
+		    newcomment["currentId"] = str(request.user.profile.id);
+
+		    if(resp.status_code == 200):
+			    resp = JsonResponse(newcomment)
+			    resp.status_code = 201
+			    return resp
+		    if(resp.status_code == 404):
+			    return HttpResponse(status=404)
+		    if(resp.status_code == 403):
+			    return HttpResponse(status=403)
+		    if(resp.status_code == 500):
+			    return HttpResponse(status=500)
 
 ## Deleting a Comment
 
