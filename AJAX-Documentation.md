@@ -244,4 +244,17 @@ _ajaxCheck.js -> deleteComment(element)_ - This function finds the comment id of
 	    }
        }); 
     }
+_views.py -> delete_comment(request, comment_id)_ - In this function, the comment is found in the database(since you can only delete your own comments, it will be your own host handling this) and then deleted. If the comment cannot be found, a response is sent with a status code of 404 NOT FOUND. If the comment is successfully deleted, then a response is sent with a status code of 204 NO CONTENT. 
 
+    @login_required(login_url = '/login/')
+    def delete_comment(request, comment_id):
+	    if request.method == 'DELETE':
+	    #delete a comment of your own
+		    comment = Comment.objects.get(id = comment_id)
+
+	    if comment == {} or comment == {u'detail': u'Not found.'}:
+		    return HttpResponse(status = 404)
+
+	    else:
+		    comment.delete();
+		    return HttpResponse(status = 204);
