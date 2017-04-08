@@ -2,10 +2,10 @@
 
 ## Getting Github Posts
 
-AJAX was used to receive the newest Github posts of the current user and each of their friends, provided that they have Github accounts specified in their profiles.
+AJAX was used to receive the newest Github posts of the current user.
 
 ### Overview
-When the user visits their stream, an AJAX function is called that makes a request to 127.0.0.1:8000/createGithubPosts. CreateGithubPosts makes a request to Github, processes Github's response, and creates posts in the database with each user's recent Github activity. CreateGithubPosts then sends this information back as a json response to the ajax so that it may update the stream without refreshing the page. 
+When the user visits their stream, an AJAX function is called that makes a request to 127.0.0.1:8000/createGithubPosts. CreateGithubPosts makes a request to Github, processes Github's response, and creates posts in the database with the user's recent Github activity. CreateGithubPosts then sends this information back as a json response to the ajax so that it may update the stream without refreshing the page. 
 
 ### The Method
 _ajaxCheck.js_ - Uses jQuery to make a request to 127.0.0.1:8000/createGithubPosts. If it receives a response, it creates a button informing the user of new posts. It receives json information as a response that it uses to generate posts with HTML after the user clicks the button. It repeats the request every 5 minutes in order to keep the stream up to date. 
@@ -35,17 +35,17 @@ The jQuery accepts 200-level status codes of either 200 OK or 204 No Content. It
 	    }
 
 
-_views.py ->createGithubPosts(request)_ - When a logged in user sends a request to 127.0.0.1:8000/createGithubPosts, this method is called. First, it makes a list of the user and their friends who have Githubs. It next performs a query for each of these users to find their most recent Github post in the database. This is so the function will discard Github activity older than the most recent post in the database.  
+_views.py ->createGithubPosts(request)_ - When a logged in user sends a request to 127.0.0.1:8000/createGithubPosts, this method is called. First, it performs a query for the user to find their most recent Github post in the database. This is so the function will discard Github activity older than the most recent post in the database.  
 createGithubPosts then sends a request to Github's api for find user activity: `https://api.github.com/users/**github**/events` If the responses contain a message about exceeding the hourly rate limit, the function will return a status code of 204 No Content.  
 
-    while(index<len(fgithubs)):
-            resp = requests.get("https://api.github.com/users/" + fgithubs[index] + "/events") #gets newest to oldest events
+                name = fgithubs.split("/")[-1] # works for both a url and a username
+	        resp = requests.get("https://api.github.com/users/" + name + "/events") #gets newest to oldest events
 	
-	    jdata.append(resp.json())
-	    if('documentation_url' in jdata[index]): #limit has been exceeded, wait 1 hour
-	        print "Wait an hour -- Github request limit exceeded"
-	        return HttpResponse(status=204)
-	    index += 1
+	        jdata.append(resp.json())
+		
+	        if('documentation_url' in jdata[index]): #limit has been exceeded, wait 1 hour
+		    print "Wait an hour -- Github request limit exceeded"
+		    return HttpResponse(status=204)
 
 Otherwise, the responses are parsed for useful information to put in a post such as email, repo, commit message, user avatar, and event type. A post is then created in the database for the corresponding users, with visibility specified for friends only.  
 If there are no posts to send (ie. The most recent Github Activity post in the database is the user's most recent Github activity), then a status code of 204 No Content is sent as a response. Otherwise, the posts are converted into json and sent as a response to the AJAX request.
