@@ -17,7 +17,7 @@ License: [Apache](https://www.apache.org/licenses/LICENSE-2.0
 [Friend Request](https://github.com/CMPUT404WIN17BUMBLEBEE/CMPUT404-project-socialdistribution/wiki/API-Documentation#friend-request)  
 [Profile](https://github.com/CMPUT404WIN17BUMBLEBEE/CMPUT404-project-socialdistribution/wiki/API-Documentation#profile)  
 
-Note: For all linked examples use username: wiki password: wiki
+**Note: For all linked examples use username: wiki and password: wiki**
 
 **Display all posts**
 ----
