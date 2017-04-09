@@ -17,6 +17,8 @@ License: [Apache](https://www.apache.org/licenses/LICENSE-2.0
 [Friend Request](https://github.com/CMPUT404WIN17BUMBLEBEE/CMPUT404-project-socialdistribution/wiki/API-Documentation#friend-request)  
 [Profile](https://github.com/CMPUT404WIN17BUMBLEBEE/CMPUT404-project-socialdistribution/wiki/API-Documentation#profile)  
 
+Note: For all linked examples use username: wiki password: wiki
+
 **Display all posts**
 ----
 
@@ -156,6 +158,7 @@ License: [Apache](https://www.apache.org/licenses/LICENSE-2.0
         ]
     }   
     ```   
+http://mysterious-taiga-11180.herokuapp.com/api/posts/
 
 **Display visible posts to user**
 ----
@@ -308,6 +311,7 @@ Display posts that are visible to the currently authenticated user
         ]
     }
     ```  
+http://mysterious-taiga-11180.herokuapp.com/api/author/posts/
 
 **Display a specific post**
 ----
@@ -437,6 +441,8 @@ Needed for FOAF calls (POST)
         "unlisted": false
     }
     ```  
+http://mysterious-taiga-11180.herokuapp.com/api/posts/25c5006b-78d9-4f2b-9c0d-1052159c8b3d/
+
 * **Method**
  `POST`
 *  **URL Params**  
@@ -628,6 +634,8 @@ Access to the comments in a post or add new comments
         ]
     }
     ```  
+http://mysterious-taiga-11180.herokuapp.com/api/posts/25c5006b-78d9-4f2b-9c0d-1052159c8b3d/comments/
+
 * **Method**
     `POST`
   
@@ -759,6 +767,8 @@ Ask if anyone in the list is a friend of {author_id} (POST)
   	    ]
     }
     ```  
+https://mysterious-taiga-11180.herokuapp.com/api/author/384dfcf8-caa6-4fc6-af75-d688e7ed8d07/friends/
+
 * **Method**
     `POST`
   
@@ -1106,3 +1116,4 @@ Enables viewing of an author's profile by author_id
         "bio": ""
     }
     ```  
+https://mysterious-taiga-11180.herokuapp.com/api/author/384dfcf8-caa6-4fc6-af75-d688e7ed8d07/
