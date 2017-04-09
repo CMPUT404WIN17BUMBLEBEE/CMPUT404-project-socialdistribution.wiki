@@ -137,7 +137,7 @@ License: [Apache](https://www.apache.org/licenses/LICENSE-2.0
                 "content": "hi hello blahblahblah",
                 "author": {
                     "id": "48115b8a-da8c-4dd4-90dc-acad67d84e98",
-                    "url": "http://example.comauthor/48115b8a-da8c-4dd4-90dc-acad67d84e98",
+                    "url": "http://example.com/author/48115b8a-da8c-4dd4-90dc-acad67d84e98",
                     "host": "http://example.com",
                     "displayName": "Michael",
                     "github": "michael"
@@ -145,7 +145,7 @@ License: [Apache](https://www.apache.org/licenses/LICENSE-2.0
                 "categories": "[]",
                 "count": 0,
                 "size": 5,
-                "next": "http://example.composts/0e857a49-5188-4d32-81b5-4a874caef760/comments",
+                "next": "http://example.com/posts/0e857a49-5188-4d32-81b5-4a874caef760/comments",
                 "comments": [],
                 "published": "2017-03-25T21:36:29.822951Z",
                 "id": "0e857a49-5188-4d32-81b5-4a874caef760",
