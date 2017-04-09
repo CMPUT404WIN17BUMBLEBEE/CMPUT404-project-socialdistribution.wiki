@@ -1,6 +1,6 @@
 ## https://mysterious-taiga-11180.herokuapp.com/api/ ##
->**Username:** team6
-**Password:** team6pw
+>**Username:** api
+**Password:** api
 
 
 
